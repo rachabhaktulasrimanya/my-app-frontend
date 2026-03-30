@@ -1,0 +1,172 @@
+.home{
+ font-family: system-ui;
+}
+.navbar{
+  position: sticky;
+  top: 0;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 60px;
+
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 1px solid #eee;
+
+  z-index: 100;
+}
+
+/* LOGO */
+
+.logo{
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* LINKS */
+
+.nav-links{
+  display: flex;
+  gap: 15px;
+}
+
+
+
+
+
+.signup-btn{
+ background:#2a9d8f;
+ color:white;
+ padding:8px 16px;
+ border-radius:8px;
+ text-decoration:none;
+}
+
+.hero{
+ background:linear-gradient(135deg,#2a9d8f,#264653);
+ color:white;
+ padding:120px 60px;
+}
+
+.hero h1{
+ font-size:60px;
+}
+
+.hero-buttons{
+ margin-top:20px;
+ display:flex;
+ gap:20px;
+}
+
+.primary-btn{
+ background:white;
+ color:black;
+ padding:12px 22px;
+ border-radius:8px;
+ text-decoration:none;
+}
+
+.secondary-btn{
+ border:1px solid white;
+ padding:12px 22px;
+ border-radius:8px;
+ text-decoration:none;
+ color:white;
+}
+
+.features{
+ padding:80px 60px;
+ text-align:center;
+}
+
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:30px;
+ margin-top:40px;
+}
+
+.feature-card{
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+}
+
+.cta{
+ margin:80px;
+ padding:80px;
+ text-align:center;
+ background:linear-gradient(135deg,#2a9d8f,#264653);
+ color:white;
+ border-radius:20px;
+}
+
+.footer{
+ background:#f3f4f6;
+ padding:60px;
+}
+
+.footer-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:40px;
+}
+.feature-card:hover .icon{
+  transform: scale(1.2);
+}
+
+.icon{
+  transition: transform 0.3s ease;
+}
+
+
+.nav-btn{
+  padding: 10px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+
+  background: linear-gradient(135deg,#3b82f6,#22c55e);
+
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+.cta-btn{
+ display:inline-block;
+
+ padding:16px 35px;
+
+ background:#e9ecef;
+
+ color:#1f2937;
+
+ border-radius:14px;
+
+ text-decoration:none;
+
+ font-size:18px;
+ font-weight:600;
+
+ transition:all 0.3s ease;
+}
+
+.cta-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+

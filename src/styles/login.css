@@ -1,0 +1,284 @@
+.login-wrapper{
+ display:flex;
+ height:100vh;
+ font-family:'Segoe UI',sans-serif;
+}
+
+/* LEFT SIDE */
+
+.login-left{
+ position: relative;
+ flex:1;
+ padding:70px;
+ background:linear-gradient(135deg,#1e90ff,#2dd4bf);
+ color:white;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+
+
+
+.hero-text{
+ font-size:18px;
+ line-height:1.6;
+ max-width:480px;
+ margin-bottom:40px;
+}
+
+.feature-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ margin-top:40px;
+ margin-bottom:40px;   /* prevents cut-off */
+}
+
+.feature-box{
+ background:rgba(255,255,255,0.15);
+ padding:18px;
+ border-radius:12px;
+ color:white;
+ font-weight:500;
+ backdrop-filter: blur(10px);
+}
+
+/* RIGHT SIDE */
+
+.login-right{
+ flex:1;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#f6f8fb;
+}
+
+.login-card{
+ width:420px;
+ background:white;
+ padding:40px;
+ border-radius:18px;
+ box-shadow:0 12px 30px rgba(0,0,0,0.1);
+}
+
+.login-title{
+ font-size:32px;
+ font-weight:700;
+ text-align:center;
+}
+
+.login-subtitle{
+ text-align:center;
+ margin-bottom:30px;
+ color:#6b7280;
+}
+
+.login-card label{
+ font-weight:600;
+ margin-top:15px;
+ display:block;
+}
+
+.input-box{
+ position:relative;
+}
+
+.input-box input{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #d1d5db;
+ margin-top:6px;
+}
+
+.password-box{
+ display:flex;
+ align-items:center;
+}
+
+.show-password{
+ position:absolute;
+ right:15px;
+ top:50%;
+ transform:translateY(-50%);
+ cursor:pointer;
+}
+
+.remember{
+ margin-top:10px;
+ font-size:14px;
+}
+
+.login-btn{
+ width:100%;
+ margin-top:20px;
+ padding:14px;
+ border:none;
+ border-radius:10px;
+ background:linear-gradient(90deg,#1e90ff,#2dd4bf);
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.loader{
+ width:18px;
+ height:18px;
+ border:3px solid white;
+ border-top:3px solid transparent;
+ border-radius:50%;
+ animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+ from{transform:rotate(0deg);}
+ to{transform:rotate(360deg);}
+}
+
+.register-text{
+ text-align:center;
+ margin-top:20px;
+}
+
+.register-text span{
+ color:#1e90ff;
+ cursor:pointer;
+ margin-left:5px;
+ font-weight:600;
+}
+.password-weak{
+ color:red;
+ font-size:13px;
+}
+
+.password-medium{
+ color:orange;
+ font-size:13px;
+}
+
+.password-strong{
+ color:green;
+ font-size:13px;
+}
+
+
+.back-link a{
+ color:white;
+ font-weight:500;
+ text-decoration:none;
+}
+
+.feature-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+ margin-top:40px;
+}
+
+.feature-box{
+ background:rgba(255,255,255,0.18);
+ padding:18px;
+ border-radius:12px;
+ font-weight:500;
+ color:white;
+}
+/* TOP HEADER */
+
+.top-bar{
+ display:flex;
+ align-items:center;
+ gap:20px;
+ position:absolute;
+ top:20px;
+ left:30px;
+}
+
+.back-link{
+ color:white;
+ text-decoration:none;
+ font-weight:500;
+ font-size:16px;
+}
+
+/* BRAND */
+
+.brand-right{
+ position:absolute;
+ top:25px;
+ right:30px;      /* keeps it inside blue panel */
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.logo-box{
+ width:50px;
+ height:50px;
+ background:white;
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:24px;
+}
+
+.brand-text{
+ color:white;
+ font-size:28px;
+ font-weight:700;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-top:40px;
+  margin-bottom:40px;
+}
+
+.logo-box{
+  width:55px;
+  height:55px;
+  background:white;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+}
+
+.brand-text{
+  color:white;
+  font-size:30px;
+  font-weight:700;
+}
+.login-btn{
+
+ width:100%;
+ padding:14px;
+
+ border:none;
+ border-radius:12px;
+
+ font-size:16px;
+ font-weight:600;
+
+ color:white;
+
+ background:linear-gradient(90deg,#2f80ed,#27ae60);
+
+ cursor:pointer;
+
+ transition:0.3s;
+}
+
+.login-btn:hover{
+
+ transform:translateY(-2px);
+
+ box-shadow:0 10px 25px rgba(0,0,0,0.15);
+
+}

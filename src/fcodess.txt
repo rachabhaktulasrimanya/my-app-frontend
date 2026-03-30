@@ -1,0 +1,5480 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import Doctors from "./pages/admin/Doctors";
+import Patients from "./pages/admin/Patients";
+import Appointments from "./pages/admin/Appointments";
+
+import DoctorAppointments from "./pages/doctor/DoctorAppointments";
+import DoctorDashboard from "./pages/doctor/DoctorDashboard";
+import DoctorSchedule from "./pages/doctor/DoctorSchedule";
+
+import PatientDashboard from "./pages/patient/PatientDashboard";
+import BookAppointment from "./pages/patient/BookAppointment";
+import MyAppointments from "./pages/patient/MyAppointments";
+
+/* NEW PAGES */
+
+import AddReview from "./pages/patient/AddReview";
+import UploadMedicalRecord from "./pages/patient/UploadMedicalRecord";
+import AdminMedicalRecords from "./pages/admin/AdminMedicalRecords";
+import Analytics from "./pages/admin/Analytics";
+import MedicalRecords from "./pages/patient/MedicalRecords";
+import DoctorReviews from "./pages/doctor/DoctorReviews";
+function App() {
+  return (
+    <BrowserRouter>
+
+      <Routes>
+
+        {/* HOME PAGE (NEW) */}
+        <Route path="/" element={<Home />} />
+
+        {/* AUTH */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* ADMIN */}
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/doctors" element={<Doctors />} />
+        <Route path="/admin/patients" element={<Patients />} />
+        <Route path="/admin/appointments" element={<Appointments />} />
+
+        {/* NEW ADMIN FEATURES */}
+        <Route path="/admin/records" element={<AdminMedicalRecords />} />
+        <Route path="/admin/analytics" element={<Analytics />} />
+
+        {/* DOCTOR */}
+        <Route path="/doctor" element={<DoctorDashboard />} />
+        <Route path="/doctor/appointments" element={<DoctorAppointments />} />
+        <Route path="/doctor/schedule" element={<DoctorSchedule />} />
+        <Route path="/doctor/reviews" element={<DoctorReviews/>}/>
+        {/* PATIENT */}
+        <Route path="/patient" element={<PatientDashboard />} />
+        <Route path="/patient/book" element={<BookAppointment />} />
+        <Route path="/patient/appointments" element={<MyAppointments />} />
+
+        {/* NEW PATIENT FEATURES */}
+        <Route path="/patient/review" element={<AddReview />} />
+        <Route path="/patient/records" element={<MedicalRecords />} />
+        <Route path="/patient/upload-record" element={<UploadMedicalRecord />} />
+        <Route path="/patient/medical-records" element={<MedicalRecords />} />
+
+      </Routes>
+
+    </BrowserRouter>
+  );
+}
+
+export default App;import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+ <React.StrictMode>
+  <App />
+ </React.StrictMode>
+)import api from "./axios";
+
+export const getAnalytics = () => {
+ return api.get("/admin/analytics");
+};import API from "./axios";
+
+export const getAllAppointments = () => API.get("/appointments");
+
+export const getAppointmentsPage = (page, size) =>
+  API.get(`/appointments/page?page=${page}&size=${size}`);
+
+export const getAppointmentsByStatus = (status) =>
+  API.get(`/appointments/status/${status}`);
+
+export const getDoctorAppointments = (doctorId) =>
+  API.get(`/appointments/doctor/${doctorId}`);
+
+export const getDoctorAppointmentsByStatus = (doctorId, status) =>
+  API.get(`/appointments/doctor/${doctorId}/status/${status}`);
+
+export const getPatientAppointments = (patientId) =>
+  API.get(`/appointments/patient/${patientId}`);
+
+export const getPatientAppointmentsByStatus = (patientId, status) =>
+  API.get(`/appointments/patient/${patientId}/status/${status}`);
+
+export const bookAppointment = (data) =>
+  API.post("/appointments/book", data);
+
+export const cancelAppointment = (id) =>
+  API.put(`/appointments/cancel/${id}`);
+
+export const updateAppointment = (id, data) =>
+  API.put(`/appointments/update/${id}`, data);
+
+export const completeAppointment = (id) =>
+  API.put(`/appointments/complete/${id}`);
+
+export const approveAppointment = (doctorId, id) =>
+  API.put(`/appointments/doctor/${doctorId}/approve/${id}`);
+
+export const rejectAppointment = (doctorId, id) =>
+  API.put(`/appointments/doctor/${doctorId}/reject/${id}`);import axios from "axios";
+
+const api = axios.create({
+ baseURL: "http://localhost:8080/api"
+});
+
+api.interceptors.request.use((config)=>{
+
+ const token = localStorage.getItem("token");
+
+ if(token){
+  config.headers.Authorization = `Bearer ${token}`;
+ }
+
+ return config;
+
+});
+
+export default api;import api from "./axios"
+
+/* GET ALL DOCTORS */
+
+export const getDoctors = () => {
+  return api.get("/doctors")
+}import api from "./axios";
+
+export const uploadRecord = (formData) =>
+ api.post("/medical-records/upload", formData);
+
+export const getPatientRecords = (patientId) =>
+ api.get(`/medical-records/patient/${patientId}`);
+
+export const getAllRecords = () =>
+ api.get("/medical-records");
+
+export const downloadRecord = (id) =>
+ api.get(`/medical-records/download/${id}`);
+
+export const deleteRecord = (id) =>
+ api.delete(`/medical-records/${id}`);import api from "./axios";
+
+export const addReview = (data) =>
+ api.post("/reviews", data);
+
+export const getDoctorReviews = (doctorId) =>
+ api.get(`/reviews/doctor/${doctorId}`);import api from "./axios";
+
+export const addSchedule = (data) =>
+  api.post("/schedule/add", data);
+
+export const getDoctorSchedule = (doctorId) =>
+  api.get(`/schedule/doctor/${doctorId}`);import "../styles/footer.css";
+
+function Footer(){
+
+ return(
+
+  <footer className="footer">
+
+   <div className="footer-grid">
+
+    <div>
+     <h3>MediCare</h3>
+     <p>Modern hospital management for better healthcare outcomes.</p>
+    </div>
+
+    <div>
+     <h4>Services</h4>
+     <p>Appointment Booking</p>
+     <p>Medical Records</p>
+     <p>Doctor Reviews</p>
+     <p>SMS Notifications</p>
+    </div>
+
+    <div>
+     <h4>Company</h4>
+     <p>About Us</p>
+     <p>Careers</p>
+     <p>Contact</p>
+     <p>Privacy Policy</p>
+    </div>
+
+    <div>
+     <h4>Contact</h4>
+     <p>support@medicare.com</p>
+     <p>+1 (555) 123-4567</p>
+     <p>123 Health Ave</p>
+    </div>
+
+   </div>
+
+   <p className="copyright">
+    © 2026 MediCare. All rights reserved.
+   </p>
+
+  </footer>
+
+ )
+
+}
+
+export default Footerimport Sidebar from "./Sidebar"
+import { jwtDecode } from "jwt-decode"
+
+function Layout({ children }) {
+
+ const token = localStorage.getItem("token")
+
+ let role = ""
+ let email = ""
+
+ if(token){
+  try{
+
+   const decoded = jwtDecode(token)
+
+   role = decoded.role || ""
+   email=decoded.email || decoded.sub ||""
+
+  }
+  catch(err){
+   console.error("Token decode error:",err)
+  }
+ }
+
+ const initial = email ? email.charAt(0).toUpperCase() : "U"
+
+ const container = {
+  display: "flex",
+  minHeight: "100vh",
+  background: "#f5f7fb"
+ }
+
+ const main = {
+  flex: 1,
+  display: "flex",
+  flexDirection: "column"
+ }
+
+const header = {
+  height: "80px",
+  background: "rgba(255,255,255,0.6)",
+  backdropFilter: "blur(14px)",
+  WebkitBackdropFilter: "blur(14px)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "flex-end",
+  padding: "0 40px",
+  borderBottom: "1px solid rgba(255,255,255,0.3)",
+  boxShadow: "0 8px 20px rgba(0,0,0,0.05)",
+  position: "sticky",
+  top: 0,
+  zIndex: 100
+}
+
+const profileCard = {
+  display: "flex",
+  alignItems: "center",
+  gap: "14px",
+  background: "rgba(255,255,255,0.45)",
+  backdropFilter: "blur(12px)",
+  WebkitBackdropFilter: "blur(12px)",
+  padding: "12px 20px",
+  borderRadius: "18px",
+  border: "1px solid rgba(255,255,255,0.4)",
+  boxShadow: "0 12px 30px rgba(0,0,0,0.08)",
+  transition: "0.3s",
+  cursor: "pointer"
+}
+
+ const avatar = {
+  width: "42px",
+  height: "42px",
+  borderRadius: "50%",
+  background: "linear-gradient(135deg,#3b82f6,#06b6d4)",
+  color: "white",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  fontWeight: "bold",
+  fontSize: "18px"
+ }
+
+ const nameStyle = {
+  fontWeight: "600",
+  fontSize: "15px"
+ }
+
+ const roleStyle = {
+  fontSize: "12px",
+  color: "#6b7280",
+  textTransform: "uppercase"
+ }
+
+ const content = {
+  flex: 1,
+  padding: "40px",
+  overflow: "auto"
+ }
+
+ return (
+
+  <div style={container}>
+
+   <Sidebar />
+
+   <div style={main}>
+
+    {/* HEADER PROFILE */}
+
+    <div style={header}>
+
+     <div
+  style={profileCard}
+  onMouseEnter={(e)=>{
+   e.currentTarget.style.transform="translateY(-2px)"
+   e.currentTarget.style.boxShadow="0 16px 40px rgba(0,0,0,0.12)"
+  }}
+  onMouseLeave={(e)=>{
+   e.currentTarget.style.transform="translateY(0)"
+   e.currentTarget.style.boxShadow="0 12px 30px rgba(0,0,0,0.08)"
+  }}
+ >
+
+  <div style={avatar}>{initial}</div>
+
+  <div>
+   <div style={nameStyle}>{email}</div>
+   <div style={roleStyle}>{role}</div>
+  </div>
+
+ </div>
+
+</div>
+
+    <div style={content}>
+     {children}
+    </div>
+
+   </div>
+
+  </div>
+
+ )
+
+}
+
+export default Layoutimport { CircularProgress, Box } from "@mui/material";
+
+export default function Loader() {
+
+  return (
+    <Box
+      display="flex"
+      justifyContent="center"
+      alignItems="center"
+      height="200px"
+    >
+      <CircularProgress />
+    </Box>
+  );
+}import { Link } from "react-router-dom";
+import "../styles/navbar.css";
+
+function Navbar() {
+  return (
+    <nav className="navbar">
+
+      <div className="logo">
+        <div className="logo-icon">♡</div>
+        <span>MediCare</span>
+      </div>
+
+      <div className="nav-buttons">
+
+        <Link to="/" className="nav-btn">
+          Home
+        </Link>
+
+        <Link to="/login" className="nav-btn">
+          Log In
+        </Link>
+
+        <Link to="/register" className="nav-btn">
+          Sign Up
+        </Link>
+
+      </div>
+
+    </nav>
+  );
+}
+
+export default Navbar;import { Link } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
+import "../styles/dashboard.css";
+
+function Sidebar(){
+
+ const token = localStorage.getItem("token");
+
+ if(!token){
+  return null;
+ }
+
+ let role = "";
+ let email = "";
+
+ try{
+  const decoded = jwtDecode(token);
+  role = decoded.role;
+  email=decoded.email || decoded.sub;
+ }
+ catch(err){
+  console.error("Token decode error:", err);
+  return null;
+ }
+
+ 
+
+ return(
+
+  <div className="sidebar">
+
+   <h2 className="logo-text">HealthCare</h2>
+
+   {/* ADMIN MENU */}
+   {role === "ADMIN" && (
+    <>
+     <Link className="menu" to="/admin">Dashboard</Link>
+     <Link className="menu" to="/admin/doctors">Doctors</Link>
+     <Link className="menu" to="/admin/patients">Patients</Link>
+     <Link className="menu" to="/admin/appointments">Appointments</Link>
+
+     <Link className="menu" to="/admin/records">Medical Records</Link>
+     <Link className="menu" to="/admin/analytics">Analytics</Link>
+    </>
+   )}
+
+   {role === "DOCTOR" && (
+    <>
+     <Link className="menu" to="/doctor">Dashboard</Link>
+     <Link className="menu" to="/doctor/appointments">Appointments</Link>
+     <Link className="menu" to="/doctor/schedule">Schedule</Link>
+     <Link className="menu" to="/doctor/reviews" >Reviews</Link>
+
+    </>
+   )}
+
+   {role === "PATIENT" && (
+    <>
+     <Link className="menu" to="/patient">Dashboard</Link>
+     <Link className="menu" to="/patient/book">Book Appointment</Link>
+     <Link className="menu" to="/patient/appointments">My Appointments</Link>
+
+     <Link className="menu" to="/patient/records">Medical Records</Link>
+     <Link className="menu" to="/patient/review">Add Review</Link>
+     <Link className="menu" to="/patient/upload-record">Upload Record</Link>
+    </>
+   )}
+
+   {/* PROFILE CARD */}
+
+   <div className="sidebar-profile">
+
+    <div className="avatar">
+ 👤
+</div>
+
+    <div>
+     <div className="profile-name">{email}</div>
+     <div className="profile-role">{role}</div>
+    </div>
+
+   </div>
+
+   <div
+    className="logout"
+    onClick={()=>{
+     localStorage.removeItem("token");
+     window.location="/";
+    }}
+   >
+    Logout
+   </div>
+
+  </div>
+
+ );
+
+}
+
+export default Sidebar;import StarIcon from "@mui/icons-material/Star";
+import StarBorderIcon from "@mui/icons-material/StarBorder";
+
+export default function StarRating({ rating }) {
+
+ if(!rating){
+   return <span style={{color:"#777"}}>No rating</span>
+ }
+   
+
+ const fullStars = Math.floor(rating || 0);
+ const emptyStars = 5 - fullStars;
+
+ return (
+
+  <div style={{display:"flex",alignItems:"center"}}>
+
+   {[...Array(fullStars)].map((_,i)=>(
+     <StarIcon key={i} style={{color:"#f59e0b"}}/>
+   ))}
+
+   {[...Array(emptyStars)].map((_,i)=>(
+     <StarBorderIcon key={i} style={{color:"#f59e0b"}}/>
+   ))}
+
+   <span style={{marginLeft:"6px",fontWeight:"600"}}>
+     {rating?.toFixed(1)}
+   </span>
+
+  </div>
+
+ );
+
+}import { Chip } from "@mui/material";
+
+export default function StatusChip({ status }) {
+
+  const colors = {
+    PENDING: "warning",
+    APPROVED: "success",
+    REJECTED: "error",
+    COMPLETED: "primary",
+    CANCELLED: "default",
+  };
+
+  return <Chip label={status} color={colors[status]} />;
+}import { useEffect, useState } from "react";
+import API from "../api/axios";
+import StarIcon from "@mui/icons-material/Star";
+import PersonIcon from "@mui/icons-material/Person";
+import StarRating from "./StarRating";
+export default function TopDoctors(){
+
+ const [doctors,setDoctors] = useState([]);
+
+ useEffect(()=>{
+  load();
+ },[]);
+
+ const load = async ()=>{
+  const res = await API.get("/reviews/top-doctors");
+  setDoctors(res.data);
+ };
+
+ return(
+
+  <div style={{
+   marginTop:"30px"
+  }}>
+
+   <h2 style={{marginBottom:"20px"}}>
+    ⭐ Top Reviewed Doctors
+   </h2>
+
+   <div style={{
+    display:"grid",
+    gridTemplateColumns:"repeat(auto-fill,minmax(320px,1fr))",
+    gap:"20px"
+   }}>
+
+    {doctors.map(d=>(
+     <div key={d.doctorId} style={card}>
+
+      <div style={avatar}>
+        <PersonIcon/>
+      </div>
+
+      <div style={{flex:1}}>
+
+        <h3 style={{margin:"0"}}>
+          Dr. {d.doctorName}
+        </h3>
+
+        <p style={{margin:"5px 0",color:"#777"}}>
+          {d.specialization}
+        </p>
+
+        <StarRating rating={d.avgRating}/>
+
+        <p style={{fontSize:"13px",marginTop:"5px"}}>
+          {d.totalReviews} Reviews
+        </p>
+
+      </div>
+
+     </div>
+    ))}
+
+   </div>
+
+  </div>
+
+ );
+
+}
+
+const card = {
+ display:"flex",
+ gap:"15px",
+ padding:"20px",
+ background:"#fff",
+ borderRadius:"14px",
+ boxShadow:"0 6px 16px rgba(0,0,0,0.06)"
+};
+
+const avatar = {
+ width:"60px",
+ height:"60px",
+ borderRadius:"14px",
+ background:"#e0f2fe",
+ display:"flex",
+ alignItems:"center",
+ justifyContent:"center",
+ fontSize:"26px",
+ color:"#0284c7"
+};import { Link } from "react-router-dom";
+import "../styles/home.css";
+
+function Home() {
+
+ return(
+
+ <div className="home">
+
+  {/* NAVBAR */}
+
+  <nav className="navbar">
+
+   <div className="logo">
+  <div className="logo-icon">♡</div>
+  <span className="logo-text">MediCare</span>
+</div>
+   <div className="nav-links">
+
+    <Link to="/" className="nav-btn">
+        Home
+    </Link>
+
+    <Link to="/login" className="nav-btn">
+        Log In
+    </Link>
+
+    <Link to="/register" className="nav-btn">
+        Sign Up
+    </Link>
+
+    </div>
+
+  </nav>
+
+
+  {/* HERO SECTION */}
+
+  <section className="hero">
+
+   <div className="hero-text">
+
+    <h1>
+     Healthcare Made <br/>
+     Simple & Digital
+    </h1>
+
+    <p>
+     Book appointments, manage records, and connect with
+     top doctors — all in one modern platform.
+    </p>
+
+
+   </div>
+
+  </section>
+
+
+  {/* FEATURES */}
+
+  <section id="features" className="features">
+
+   <h2>Everything You Need</h2>
+   <p>A comprehensive platform designed for modern hospital management.</p>
+
+   <div className="feature-grid">
+
+    <div className="feature-card">
+     📅
+     <h3>Easy Scheduling</h3>
+     <p>Book appointments with top doctors in just a few clicks.</p>
+    </div>
+
+    <div className="feature-card">
+     🔒
+     <h3>Secure Records</h3>
+     <p>Upload and manage medical documents securely.</p>
+    </div>
+
+    <div className="feature-card">
+     ⭐
+     <h3>Doctor Reviews</h3>
+     <p>Read verified ratings to find the right doctor.</p>
+    </div>
+
+    <div className="feature-card">
+     🔔
+     <h3>SMS Notifications</h3>
+     <p>Get instant SMS alerts when appointments update.</p>
+    </div>
+
+    <div className="feature-card">
+     📄
+     <h3>Digital Records</h3>
+     <p>Access your complete medical history anytime.</p>
+    </div>
+
+    <div className="feature-card">
+     👥
+     <h3>Role Based Access</h3>
+     <p>Dashboards for patients, doctors and admins.</p>
+    </div>
+
+   </div>
+
+  </section>
+
+
+  {/* CTA */}
+
+  <section className="cta">
+
+   <h2>Ready to Get Started?</h2>
+
+   <p>
+    Join thousands of patients who trust MediCare
+    for their healthcare needs.
+   </p>
+
+   <Link to="/register" className="cta-btn">
+    Create Your Account
+   </Link>
+
+  </section>
+
+
+  {/* FOOTER */}
+
+  <footer className="footer">
+
+   <div className="footer-grid">
+
+    <div>
+     <h3>MediCare</h3>
+     <p>Modern hospital management for better healthcare outcomes.</p>
+    </div>
+
+    <div>
+     <h4>Services</h4>
+     <p>Appointment Booking</p>
+     <p>Medical Records</p>
+     <p>Doctor Reviews</p>
+     <p>SMS Notifications</p>
+    </div>
+
+    <div>
+     <h4>Company</h4>
+     <p>About Us</p>
+     <p>Careers</p>
+     <p>Contact</p>
+     <p>Privacy Policy</p>
+    </div>
+
+    <div>
+     <h4>Contact</h4>
+     <p>support@medicare.com</p>
+     <p>+1 (555) 123-4567</p>
+     <p>123 Health Ave</p>
+    </div>
+
+   </div>
+
+   <p className="copyright">
+    © 2026 MediCare. All rights reserved.
+   </p>
+
+  </footer>
+
+ </div>
+
+ )
+
+}
+
+export default Homeimport { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import API from "../api/axios";
+import { jwtDecode } from "jwt-decode";
+import "../styles/login.css";
+
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+
+function Login(){
+
+ const navigate = useNavigate();
+
+ const [email,setEmail] = useState("");
+ const [password,setPassword] = useState("");
+ const [showPassword,setShowPassword] = useState(false);
+ const [loading,setLoading] = useState(false);
+ const [remember,setRemember] = useState(false);
+
+ const handleSubmit = async (e) => {
+
+ e.preventDefault();
+ setLoading(true);
+
+ try {
+
+  const res = await API.post("/auth/login", {
+   email,
+   password
+  });
+
+  const token = res.data.token;
+
+  const decoded = jwtDecode(token);
+
+  const userData = {
+   id: decoded.id,      // ✅ FIXED
+   name: decoded.sub,   // ✅ email from subject
+   role: decoded.role
+  };
+
+  localStorage.setItem("user", JSON.stringify(userData));
+  localStorage.setItem("token", token);
+
+  if (decoded.role === "ADMIN") {
+   navigate("/admin");
+  }
+  else if (decoded.role === "DOCTOR") {
+   navigate("/doctor");
+  }
+  else {
+   navigate("/patient");
+  }
+
+ } catch (err) {
+  alert(err.response?.data?.message || "Invalid credentials");
+ }
+
+ setLoading(false);
+};
+
+ return(
+
+<>
+ <Navbar/>
+
+ <div className="login-wrapper">
+
+  <div className="login-left">
+
+   <div className="brand">
+    <div className="logo-box">🩺</div>
+    <span className="brand-text">MediCare</span>
+   </div>
+
+   <h1>
+    Your Health,<br/>
+    Our Priority
+   </h1>
+
+   <p className="hero-text">
+    Experience seamless healthcare management with our
+    modern appointment system. Book appointments,
+    manage records, and connect with doctors effortlessly.
+   </p>
+
+   <div className="feature-grid">
+    <div className="feature-box">❤️ Quality Care</div>
+    <div className="feature-box">⚡ 24/7 Service</div>
+    <div className="feature-box">🔒 Secure Data</div>
+    <div className="feature-box">📅 Easy Booking</div>
+   </div>
+
+  </div>
+
+  <div className="login-right">
+
+   <div className="login-card">
+
+    <h1 className="login-title">Welcome Back</h1>
+
+    <p className="login-subtitle">
+     Sign in to access your dashboard
+    </p>
+
+    <form onSubmit={handleSubmit}>
+
+     <label>Email</label>
+     <div className="input-box">
+      <input
+       type="email"
+       placeholder="you@example.com"
+       value={email}
+       onChange={(e)=>setEmail(e.target.value)}
+       required
+      />
+     </div>
+
+     <label>Password</label>
+     <div className="input-box password-box">
+
+      <input
+       type={showPassword ? "text" : "password"}
+       placeholder="Enter password"
+       value={password}
+       onChange={(e)=>setPassword(e.target.value)}
+       required
+      />
+
+      <span
+       className="show-password"
+       onClick={()=>setShowPassword(!showPassword)}
+      >
+       {showPassword ? "🙈" : "👁"}
+      </span>
+
+     </div>
+
+     <div className="remember">
+      <label>
+       <input
+        type="checkbox"
+        checked={remember}
+        onChange={()=>setRemember(!remember)}
+       />
+       Remember me
+      </label>
+     </div>
+
+     <button
+      className="login-btn"
+      disabled={loading}
+     >
+      {loading ? <div className="loader"></div> : "Sign In"}
+     </button>
+
+    </form>
+
+    <p className="register-text">
+     Don't have an account?
+     <span onClick={()=>navigate("/register")}>
+      Register here
+     </span>
+    </p>
+
+   </div>
+
+  </div>
+
+ </div>
+
+ <Footer/>
+
+</>
+
+ );
+
+}
+
+export default Login;import { useState } from "react"
+import { useNavigate, Link } from "react-router-dom"
+import { TextField, Button, Typography, Box } from "@mui/material"
+import API from "../api/axios"
+import "../styles/login.css"
+
+/* ADD THESE */
+import Navbar from "../components/Navbar"
+import Footer from "../components/Footer"
+
+function Register(){
+
+ const [name,setName] = useState("")
+ const [email,setEmail] = useState("")
+ const [password,setPassword] = useState("")
+ const [phone,setPhone] = useState("")
+ const [showPassword,setShowPassword] = useState(false)
+
+ const navigate = useNavigate()
+
+ const register = async () => {
+
+  try{
+
+   await API.post("/auth/register",{
+    name,
+    email,
+    password,
+    phone
+   })
+
+   alert("Registration successful")
+
+   navigate("/login")
+
+  }
+  catch(err){
+
+   alert("Registration failed")
+
+  }
+
+ }
+
+ return(
+
+<>
+<Navbar/>
+
+<div className="login-wrapper">
+
+  {/* LEFT SIDE PANEL */}
+
+  <div className="login-left">
+
+  
+
+  <h1>
+    Join Our <br/>
+    Healthcare <br/>
+    Community
+  </h1>
+
+   <p className="hero-text">
+    Create your account and start managing your healthcare
+    journey with ease.
+   </p>
+
+   <div className="feature-grid">
+
+    <div className="feature-box">
+     ✔ Book appointments online 24/7
+    </div>
+
+    <div className="feature-box">
+     ✔ Access medical records anytime
+    </div>
+
+    <div className="feature-box">
+     ✔ Get appointment reminders
+    </div>
+
+    <div className="feature-box">
+     ✔ Connect with top doctors
+    </div>
+
+   </div>
+
+  </div>
+
+
+  {/* RIGHT SIDE REGISTER FORM */}
+
+  <div className="login-right">
+
+   <div className="login-card">
+
+    <Typography variant="h4" className="login-title">
+      Create Account
+    </Typography>
+
+    <Typography className="login-subtitle">
+      Register as a new patient
+    </Typography>
+
+    <Box className="login-form">
+
+      <TextField
+       label="Full Name"
+       placeholder="Enter your full name"
+       value={name}
+       onChange={(e)=>setName(e.target.value)}
+       fullWidth
+       margin="normal"
+      />
+
+      <TextField
+       label="Email"
+       placeholder="Enter your email"
+       value={email}
+       onChange={(e)=>setEmail(e.target.value)}
+       fullWidth
+       margin="normal"
+      />
+
+      <TextField
+       label="Phone Number"
+       placeholder="Enter phone number"
+       value={phone}
+       onChange={(e)=>setPhone(e.target.value)}
+       fullWidth
+       margin="normal"
+      />
+
+      <div style={{position:"relative"}}>
+
+       <TextField
+        label="Password"
+        type={showPassword ? "text" : "password"}
+        placeholder="Create a password"
+        value={password}
+        onChange={(e)=>setPassword(e.target.value)}
+        fullWidth
+        margin="normal"
+       />
+
+       <span
+        style={{
+         position:"absolute",
+         right:"15px",
+         top:"45%",
+         cursor:"pointer"
+        }}
+        onClick={()=>setShowPassword(!showPassword)}
+       >
+        {showPassword ? "🙈" : "👁"}
+       </span>
+
+      </div>
+
+      <Button
+       variant="contained"
+       fullWidth
+       className="login-btn"
+       onClick={register}
+       sx={{marginTop:"20px"}}
+      >
+       Create Account →
+      </Button>
+
+      <Typography align="center" sx={{marginTop:"20px"}}>
+
+        Already have an account?
+
+        <Link to="/login" style={{marginLeft:"5px"}}>
+         Sign in
+        </Link>
+
+      </Typography>
+
+    </Box>
+
+   </div>
+
+  </div>
+
+</div>
+
+<Footer/>
+</>
+
+ )
+
+}
+
+export default Registerimport { useEffect, useState } from "react";
+import Layout from "../../components/Layout";
+import API from "../../api/axios";
+import "../../styles/admin.css";
+import TopDoctors from "../../components/TopDoctors";
+function AdminDashboard(){
+
+ const [stats,setStats] = useState({
+  totalDoctors:0,
+  totalPatients:0,
+  totalAppointments:0,
+  pendingAppointments:0,
+  approvedAppointments:0,
+  rejectedAppointments:0
+ });
+
+ const [display,setDisplay] = useState({
+  doctors:0,
+  patients:0,
+  appointments:0,
+  pending:0,
+  approved:0,
+  rejected:0
+ });
+
+ useEffect(()=>{
+  loadStats();
+ },[]);
+
+ const loadStats = async () => {
+
+  try{
+
+   const res = await API.get("/admin/stats");
+
+   const data = res.data;
+
+   setStats(data);
+
+   animateNumbers(data);
+
+  }catch(err){
+   console.error("Stats error:",err);
+  }
+
+ };
+
+ const animateNumbers = (data)=>{
+
+  const duration = 600;
+  const steps = 20;
+
+  const interval = duration / steps;
+
+  let step = 0;
+
+  const counter = setInterval(()=>{
+
+   step++;
+
+   setDisplay({
+    doctors:Math.floor(data.totalDoctors*(step/steps)),
+    patients:Math.floor(data.totalPatients*(step/steps)),
+    appointments:Math.floor(data.totalAppointments*(step/steps)),
+    pending:Math.floor(data.pendingAppointments*(step/steps)),
+    approved:Math.floor(data.approvedAppointments*(step/steps)),
+    rejected:Math.floor(data.rejectedAppointments*(step/steps))
+   });
+
+   if(step >= steps){
+    clearInterval(counter);
+   }
+
+  },interval);
+
+ };
+
+ return(
+
+  <Layout>
+
+   <div className="admin-header">
+
+    <h1 className="admin-title">Admin Dashboard</h1>
+
+    <p className="admin-subtitle">
+     Welcome back! Here's your hospital overview.
+    </p>
+
+   </div>
+
+
+   {/* MAIN STATS */}
+
+   <div className="dashboard-grid">
+
+    <div className="dashboard-card blue">
+     <div className="card-header">
+      <div className="card-icon">👨‍⚕️</div>
+      <span>Total Doctors</span>
+     </div>
+
+     <h1>{display.doctors}</h1>
+
+     <p className="card-desc">Active medical staff</p>
+    </div>
+
+
+    <div className="dashboard-card green">
+     <div className="card-header">
+      <div className="card-icon">🧑‍🤝‍🧑</div>
+      <span>Total Patients</span>
+     </div>
+
+     <h1>{display.patients}</h1>
+
+     <p className="card-desc">Registered patients</p>
+    </div>
+
+
+    <div className="dashboard-card purple">
+     <div className="card-header">
+      <div className="card-icon">📅</div>
+      <span>Total Appointments</span>
+     </div>
+
+     <h1>{display.appointments}</h1>
+
+     <p className="card-desc">All time bookings</p>
+    </div>
+
+   </div>
+
+
+   {/* APPOINTMENT STATUS */}
+
+   <div className="status-title">
+    Appointment Status
+   </div>
+
+   <div className="dashboard-grid">
+
+    <div className="dashboard-card orange">
+
+     <div className="card-header">
+      <div className="card-icon">⏳</div>
+      <span>Pending</span>
+     </div>
+
+     <h1>{display.pending}</h1>
+
+     <p className="card-desc">Awaiting approval</p>
+
+    </div>
+
+
+    <div className="dashboard-card success">
+
+     <div className="card-header">
+      <div className="card-icon">✅</div>
+      <span>Approved</span>
+     </div>
+
+     <h1>{display.approved}</h1>
+
+     <p className="card-desc">Ready for consultation</p>
+
+    </div>
+
+
+    <div className="dashboard-card red">
+
+     <div className="card-header">
+      <div className="card-icon">❌</div>
+      <span>Rejected</span>
+     </div>
+
+     <h1>{display.rejected}</h1>
+
+     <p className="card-desc">Declined appointments</p>
+
+    </div>
+
+   </div>
+   <TopDoctors/>
+
+  </Layout>
+
+ )
+
+}
+
+export default AdminDashboard;import { useEffect, useState } from "react";
+import { getAllRecords, deleteRecord } from "../../api/medicalApi";
+import Layout from "../../components/Layout";
+import "../../styles/dashboard.css";
+
+function AdminMedicalRecords(){
+
+ const [records,setRecords] = useState([]);
+ const [loading,setLoading] = useState(true);
+
+ // Pagination state
+ const [currentPage,setCurrentPage] = useState(1);
+ const recordsPerPage = 5;
+
+ useEffect(()=>{
+
+  loadRecords();
+
+ },[]);
+
+ const loadRecords = ()=>{
+
+  getAllRecords()
+   .then(res=>{
+    setRecords(res.data);
+    setLoading(false);
+   })
+   .catch(err=>{
+    console.error("Error loading records:",err);
+    setLoading(false);
+   });
+
+ };
+
+ const remove = async(id)=>{
+
+  try{
+
+   await deleteRecord(id);
+
+   setRecords(records.filter(r=>r.id!==id));
+
+  }catch(err){
+
+   console.error("Delete error:",err);
+
+  }
+
+ };
+
+ // Pagination logic
+ const indexOfLast = currentPage * recordsPerPage;
+ const indexOfFirst = indexOfLast - recordsPerPage;
+ const currentRecords = records.slice(indexOfFirst,indexOfLast);
+
+ const totalPages = Math.ceil(records.length / recordsPerPage);
+
+ if(loading){
+  return(
+   <Layout>
+    <div className="loading">
+     Loading Medical Records...
+    </div>
+   </Layout>
+  )
+ }
+
+ return(
+
+  <Layout>
+
+   {/* HEADER CARD */}
+
+   <div style={headerCard}>
+
+    <div style={{display:"flex",alignItems:"center",gap:"18px"}}>
+
+     <div style={headerIcon}>
+      📄
+     </div>
+
+     <div>
+
+      <h1 style={{margin:0}}>Medical Records</h1>
+
+      <p style={{margin:"6px 0 0",opacity:0.9}}>
+       Manage and access all patient medical documents
+      </p>
+
+     </div>
+
+    </div>
+
+   </div>
+
+
+   {/* TABLE */}
+
+   <div className="table-container">
+
+    <table className="records-table">
+
+     <thead>
+
+      <tr>
+       <th>ID</th>
+       <th>File</th>
+       <th>Patient</th>
+       <th>Doctor</th>
+       <th>Date</th>
+       <th>Actions</th>
+      </tr>
+
+     </thead>
+
+     <tbody>
+
+      {records.length===0 && (
+
+       <tr>
+        <td colSpan="6" className="empty">
+         No medical records found
+        </td>
+       </tr>
+
+      )}
+
+      {currentRecords.map(record=>(
+
+       <tr key={record.id}>
+
+        <td>{record.id}</td>
+
+        <td className="file-name">
+         {record.fileName}
+        </td>
+
+        <td>{record.patientId}</td>
+
+        <td>{record.doctorId}</td>
+
+        <td>{record.uploadDate}</td>
+
+        <td>
+
+         <button
+          className="btn-download"
+          onClick={()=>window.open(
+           `http://localhost:8080/api/medical-records/download/${record.id}`
+          )}
+         >
+          Download
+         </button>
+
+         <button
+          className="btn-delete"
+          onClick={()=>remove(record.id)}
+         >
+          Delete
+         </button>
+
+        </td>
+
+       </tr>
+
+      ))}
+
+     </tbody>
+
+    </table>
+
+   </div>
+
+
+   {/* Pagination */}
+
+   <div style={{display:"flex",justifyContent:"center",marginTop:"20px",gap:"10px"}}>
+
+    <button
+     disabled={currentPage===1}
+     onClick={()=>setCurrentPage(currentPage-1)}
+    >
+     Previous
+    </button>
+
+    <span>
+     Page {currentPage} of {totalPages || 1}
+    </span>
+
+    <button
+     disabled={currentPage===totalPages || totalPages===0}
+     onClick={()=>setCurrentPage(currentPage+1)}
+    >
+     Next
+    </button>
+
+   </div>
+
+  </Layout>
+
+ )
+
+}
+
+
+/* HEADER STYLES */
+
+const headerCard = {
+ background: "linear-gradient(90deg,#6366f1,#9333ea)",
+ padding: "35px",
+ borderRadius: "18px",
+ color: "white",
+ marginBottom: "30px"
+};
+
+const headerIcon = {
+ background: "rgba(255,255,255,0.2)",
+ padding: "14px",
+ borderRadius: "12px",
+ fontSize: "22px"
+};
+
+export default AdminMedicalRecords;import Layout from "../../components/Layout";
+import { useEffect, useState } from "react";
+import { getAnalytics } from "../../api/analyticsApi";
+
+import {
+ BarChart,
+ Bar,
+ XAxis,
+ YAxis,
+ Tooltip,
+ CartesianGrid,
+ PieChart,
+ Pie,
+ Cell,
+ Legend
+} from "recharts";
+
+function Analytics(){
+
+ const [barData,setBarData] = useState([]);
+ const [pieData,setPieData] = useState([]);
+
+ const [stats,setStats] = useState({
+  total:0,
+  completed:0,
+  doctors:0,
+  patients:0
+ });
+
+ useEffect(()=>{
+
+  getAnalytics()
+  .then(res=>{
+
+   const data = res.data;
+
+   const total = data.totalAppointments || 0;
+   const completed = data.completedAppointments || 0;
+   const pending = data.pendingAppointments || 0;
+   const approved = data.approvedAppointments || 0;
+   const rejected = data.rejectedAppointments || 0;
+
+   setStats({
+    total,
+    completed,
+    doctors:data.totalDoctors || 0,
+    patients:data.totalPatients || 0
+   });
+
+   setBarData([
+    { name:"Total", value:total },
+    { name:"Completed", value:completed },
+    { name:"Pending", value:pending }
+   ]);
+
+   setPieData([
+    { name:"Approved", value:approved },
+    { name:"Completed", value:completed },
+    { name:"Pending", value:pending },
+    { name:"Rejected", value:rejected }
+   ]);
+
+  })
+  .catch(err=>{
+   console.error("Analytics error:",err);
+  });
+
+ },[]);
+
+ const BAR_COLORS = ["#3b82f6","#10b981","#f59e0b"];
+ const PIE_COLORS = ["#10b981","#3b82f6","#f59e0b","#ef4444"];
+
+ return(
+
+  <Layout>
+
+   <h1 className="page-title">Analytics Dashboard</h1>
+
+   <p style={{color:"#6b7280",marginBottom:"20px"}}>
+    Hospital performance insights
+   </p>
+
+   {/* STAT CARDS */}
+
+   <div style={{
+    display:"grid",
+    gridTemplateColumns:"repeat(4,1fr)",
+    gap:"20px",
+    marginBottom:"40px"
+   }}>
+
+    <StatCard title="Total Appointments" value={stats.total} color="#0ea5e9"/>
+    <StatCard title="Completed" value={stats.completed} color="#10b981"/>
+    <StatCard title="Doctors" value={stats.doctors} color="#8b5cf6"/>
+    <StatCard title="Patients" value={stats.patients} color="#f97316"/>
+
+   </div>
+
+
+   {/* CHARTS */}
+
+   <div style={{
+    display:"grid",
+    gridTemplateColumns:"1fr 1fr",
+    gap:"30px"
+   }}>
+
+    {/* BAR CHART */}
+
+    <div style={chartCard}>
+
+     <h3>📈 Appointment Overview</h3>
+
+     <BarChart width={520} height={300} data={barData}>
+
+      <CartesianGrid strokeDasharray="3 3"/>
+
+      <XAxis dataKey="name"/>
+
+      <YAxis/>
+
+      <Tooltip/>
+
+      <Bar dataKey="value">
+
+       {barData.map((entry,index)=>(
+        <Cell
+         key={index}
+         fill={BAR_COLORS[index % BAR_COLORS.length]}
+        />
+       ))}
+
+      </Bar>
+
+     </BarChart>
+
+    </div>
+
+
+    {/* PIE CHART */}
+
+    <div style={chartCard}>
+
+     <h3>📊 Status Distribution</h3>
+
+     <PieChart width={420} height={300}>
+
+      <Pie
+       data={pieData}
+       dataKey="value"
+       nameKey="name"
+       cx="50%"
+       cy="50%"
+       innerRadius={70}
+       outerRadius={110}
+       label
+      >
+
+       {pieData.map((entry,index)=>(
+        <Cell
+         key={index}
+         fill={PIE_COLORS[index % PIE_COLORS.length]}
+        />
+       ))}
+
+      </Pie>
+
+      <Tooltip/>
+
+      <Legend/>
+
+     </PieChart>
+
+    </div>
+
+   </div>
+
+  </Layout>
+
+ );
+
+}
+
+
+/* STAT CARD */
+
+function StatCard({title,value,color}){
+
+ return(
+
+  <div style={{
+   background:color,
+   color:"#fff",
+   padding:"25px",
+   borderRadius:"12px",
+   boxShadow:"0 6px 16px rgba(0,0,0,0.08)"
+  }}>
+
+   <h4 style={{marginBottom:"10px"}}>{title}</h4>
+
+   <h1>{value}</h1>
+
+  </div>
+
+ );
+
+}
+
+
+/* CHART CARD */
+
+const chartCard = {
+ background:"#fff",
+ padding:"25px",
+ borderRadius:"12px",
+ boxShadow:"0 6px 16px rgba(0,0,0,0.05)"
+};
+
+export default Analytics;import Layout from "../../components/Layout"
+import { useEffect, useState } from "react";
+
+import {
+  Table, TableBody, TableCell, TableHead, TableRow,
+  Select, MenuItem, Pagination, TableContainer, Paper
+} from "@mui/material";
+
+import Loader from "../../components/Loader";
+import StatusChip from "../../components/StatusChip";
+
+import {
+  getAppointmentsPage,
+  getAppointmentsByStatus
+} from "../../api/appointmentApi";
+
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import PersonIcon from "@mui/icons-material/Person";
+import MedicalServicesIcon from "@mui/icons-material/MedicalServices";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import EventAvailableIcon from "@mui/icons-material/EventAvailable";
+
+export default function Appointments() {
+
+  const [appointments, setAppointments] = useState([]);
+  const [status, setStatus] = useState("ALL");
+  const [page, setPage] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
+
+  const size = 10;
+
+  useEffect(() => {
+    loadAppointments();
+  }, [page, status]);
+
+  const loadAppointments = async () => {
+
+    setLoading(true);
+
+    try {
+
+      let res;
+
+      if (status === "ALL") {
+        res = await getAppointmentsPage(page - 1, size);
+        setAppointments(res.data.content);
+      } else {
+        res = await getAppointmentsByStatus(status);
+        setAppointments(res.data);
+      }
+
+    } catch (err) {
+      console.error(err);
+    }
+
+    setLoading(false);
+  };
+
+  if (loading) {
+    return (
+      <Layout>
+        <Loader />
+      </Layout>
+    );
+  }
+
+  /* Stats (UI only, no logic change) */
+
+  const total = appointments.length;
+  const pending = appointments.filter(a => a.status === "PENDING").length;
+  const approved = appointments.filter(a => a.status === "APPROVED").length;
+  const completed = appointments.filter(a => a.status === "COMPLETED").length;
+
+  return (
+
+    <Layout>
+
+      {/* HEADER */}
+
+      <div className="appointments-header">
+
+        <div className="appointments-title">
+
+          <div className="appointments-icon">
+            <CalendarMonthIcon/>
+          </div>
+
+          <div>
+            <h2>Appointments</h2>
+            <p>Manage and monitor all patient appointments</p>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      {/* STATS CARDS */}
+
+      <div className="appointment-stats">
+
+        <div className="stat-card">
+          <CalendarMonthIcon/>
+          <h2>{total}</h2>
+          <p>Total</p>
+        </div>
+
+        <div className="stat-card">
+          <AccessTimeIcon/>
+          <h2>{pending}</h2>
+          <p>Pending</p>
+        </div>
+
+        <div className="stat-card">
+          <EventAvailableIcon/>
+          <h2>{approved}</h2>
+          <p>Approved</p>
+        </div>
+
+        <div className="stat-card">
+          <CalendarMonthIcon/>
+          <h2>{completed}</h2>
+          <p>Completed</p>
+        </div>
+
+      </div>
+
+
+      {/* FILTER + SEARCH */}
+
+      <div style={{
+        display:"flex",
+        gap:"20px",
+        marginBottom:"20px"
+      }}>
+
+        <Select
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+          size="small"
+        >
+          <MenuItem value="ALL">All</MenuItem>
+          <MenuItem value="PENDING">Pending</MenuItem>
+          <MenuItem value="APPROVED">Approved</MenuItem>
+          <MenuItem value="REJECTED">Rejected</MenuItem>
+          <MenuItem value="COMPLETED">Completed</MenuItem>
+        </Select>
+
+        <input
+          type="text"
+          placeholder="Search patient / doctor / date"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          style={{
+            padding:"8px",
+            width:"300px",
+            border:"1px solid #ccc",
+            borderRadius:"6px"
+          }}
+        />
+
+      </div>
+
+
+      {/* TABLE */}
+
+      <TableContainer component={Paper}>
+
+        <Table>
+
+          <TableHead>
+
+            <TableRow>
+              <TableCell>Patient</TableCell>
+              <TableCell>Doctor</TableCell>
+              <TableCell>Date</TableCell>
+              <TableCell>Time</TableCell>
+              <TableCell>Status</TableCell>
+            </TableRow>
+
+          </TableHead>
+
+          <TableBody>
+
+            {appointments
+              .filter((a) =>
+                a.patient?.name?.toLowerCase().includes(search.toLowerCase()) ||
+                a.doctor?.name?.toLowerCase().includes(search.toLowerCase()) ||
+                a.date?.includes(search)
+              )
+              .map((a) => (
+
+                <TableRow key={a.id}>
+
+                  <TableCell>
+
+                    <div className="table-user">
+
+                      <div className="user-avatar">
+                        <PersonIcon/>
+                      </div>
+
+                      {a.patient?.name}
+
+                    </div>
+
+                  </TableCell>
+
+                  <TableCell>
+
+                    <div className="table-user">
+
+                      <div className="doctor-avatar">
+                        <MedicalServicesIcon/>
+                      </div>
+
+                      {a.doctor?.name}
+
+                    </div>
+
+                  </TableCell>
+
+                  <TableCell>
+
+                    <div className="date-time">
+                      <CalendarMonthIcon className="table-icon"/>
+                      {a.date}
+                    </div>
+
+                  </TableCell>
+
+                  <TableCell>
+
+                    <div className="date-time">
+                      <AccessTimeIcon className="table-icon"/>
+                      {a.time}
+                    </div>
+
+                  </TableCell>
+
+                  <TableCell>
+                    <StatusChip status={a.status} />
+                  </TableCell>
+
+                </TableRow>
+
+              ))}
+
+          </TableBody>
+
+        </Table>
+
+      </TableContainer>
+
+      <Pagination
+        sx={{ mt: 3 }}
+        count={10}
+        page={page}
+        onChange={(e, v) => setPage(v)}
+      />
+
+    </Layout>
+
+  );
+}import { useEffect,useState } from "react"
+import API from "../../api/axios"
+import Sidebar from "../../components/Sidebar"
+
+function Dashboard(){
+
+ const [stats,setStats] = useState({})
+
+ const fetchStats = async ()=>{
+
+  const res = await API.get("/admin/stats")
+
+  setStats(res.data)
+
+ }
+
+ useEffect(()=>{
+  fetchStats()
+ },[])
+
+ const layout={display:"flex"}
+ const content={marginLeft:"220px",padding:"30px"}
+
+ return(
+
+  <div style={layout}>
+
+   <Sidebar/>
+
+   <div style={content}>
+
+    <h1>Dashboard</h1>
+
+    <h3>Total Doctors: {stats.totalDoctors}</h3>
+    <h3>Total Patients: {stats.totalPatients}</h3>
+    <h3>Total Appointments: {stats.totalAppointments}</h3>
+
+   </div>
+
+  </div>
+
+ )
+
+}
+
+export default Dashboardimport { useEffect, useState } from "react";
+import API from "../../api/axios";
+import Layout from "../../components/Layout";
+import { Pagination } from "@mui/material";
+import PersonIcon from "@mui/icons-material/Person";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import { confirmAction } from "../../utils/alerts";
+function Doctors() {
+
+  const [doctors, setDoctors] = useState([]);
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [specialization, setSpecialization] = useState("");
+  
+  const [searchSpec, setSearchSpec] = useState("");
+  const [page, setPage] = useState(1);
+  const size = 5;
+  const [totalPages,setTotalPages] = useState(1);
+
+  const fetchDoctors = async () => {
+  try {
+    const res = await API.get(`/doctors/search?page=${page-1}&size=${size}`);
+    setDoctors(res.data.content);
+    setTotalPages(res.data.totalPages);
+  } catch (error) {
+    console.error(error);
+    alert("Failed to fetch doctors");
+  }
+};
+
+  useEffect(() => {
+
+  if(searchSpec){
+    searchDoctors();
+  }else{
+    fetchDoctors();
+  }
+
+}, [page]);
+
+  const searchDoctors = async () => {
+
+  try {
+
+    const res = await API.get(
+      `/doctors/search?specialization=${searchSpec}&page=${page-1}&size=${size}`
+    );
+
+    setDoctors(res.data.content);
+    setTotalPages(res.data.totalPages);
+
+  } catch (error) {
+
+    console.error(error);
+    alert("Search failed");
+
+  }
+
+};
+
+  const addDoctor = async () => {
+
+    if (!name || !email || !specialization) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    const defaultPassword = "doctor123";
+
+    try {
+
+      await API.post("/doctors", {
+        name,
+        email,
+        specialization,
+        password: defaultPassword
+      });
+
+      alert(`Doctor created!\nEmail: ${email}\nPassword: ${defaultPassword}`);
+
+      setName("");
+      setEmail("");
+      setSpecialization("");
+
+      fetchDoctors();
+
+    } catch (error) {
+      console.error(error);
+      alert("Error adding doctor");
+    }
+
+  };
+
+  const deleteDoctor = async (id) => {
+
+  const confirmed = await confirmAction("Delete this doctor?");
+
+  if(!confirmed) return;  
+
+    try {
+
+      await API.delete(`/doctors/${id}`);
+
+      setDoctors(doctors.filter(doc => doc.id !== id));
+
+    } catch (error) {
+
+      console.error(error);
+      alert("Delete failed");
+
+    }
+
+  };
+
+  
+
+  return (
+
+    <Layout>
+
+      {/* HEADER */}
+
+      <div style={headerCard}>
+        <div style={{display:"flex",alignItems:"center",gap:"15px"}}>
+          <div style={headerIcon}>👨‍⚕️</div>
+          <div>
+            <h1 style={{margin:0}}>Doctors Management</h1>
+            <p style={{margin:"5px 0 0",opacity:0.9}}>
+              Manage your medical staff
+            </p>
+          </div>
+        </div>
+      </div>
+
+
+      {/* ADD DOCTOR */}
+
+      <div className="form-card">
+
+        <h2>Add Doctor</h2>
+
+        <div className="form-row">
+
+          <input
+            placeholder="Doctor Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
+
+          <input
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <input
+            placeholder="Specialization"
+            value={specialization}
+            onChange={(e) => setSpecialization(e.target.value)}
+          />
+
+        </div>
+
+        <button className="primary-btn" onClick={addDoctor}>
+          Add Doctor
+        </button>
+
+      </div>
+
+
+      {/* SEARCH */}
+
+      <div className="search-box">
+
+        <input
+          placeholder="Search Specialization"
+          value={searchSpec}
+          onChange={(e) => setSearchSpec(e.target.value)}
+        />
+
+        <button className="primary-btn" onClick={searchDoctors}>
+          Search
+        </button>
+
+        <button className="secondary-btn" onClick={fetchDoctors}>
+          Reset
+        </button>
+
+      </div>
+
+
+      {/* TABLE */}
+
+      <div className="table-container">
+
+        <table className="records-table">
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>Doctor</th>
+              <th>Email</th>
+              <th>Specialization</th>
+              <th>Actions</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            {doctors.map((doc) => (
+
+              <tr key={doc.id}>
+
+                <td>#{doc.id}</td>
+
+                {/* Doctor column */}
+
+                <td>
+
+                  <div style={doctorCell}>
+
+                    <div style={avatar}>
+                      <PersonIcon style={{fontSize:"20px"}} />
+                    </div>
+
+                    <span>Dr. {doc.name}</span>
+
+                  </div>
+
+                </td>
+
+                <td>{doc.email}</td>
+
+                {/* specialization badge */}
+
+                <td>
+                  <span style={badge}>
+                    {doc.specialization}
+                  </span>
+                </td>
+
+                {/* delete icon */}
+
+                <td>
+
+                  <DeleteOutlineIcon
+                    style={deleteIcon}
+                    onClick={() => deleteDoctor(doc.id)}
+                  />
+
+                </td>
+
+              </tr>
+
+            ))}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <Pagination
+        count={totalPages}
+        page={page}
+        onChange={(e, v) => setPage(v)}
+        sx={{ mt: 3 }}
+      />
+
+    </Layout>
+
+  );
+
+}
+
+
+/* HEADER */
+
+const headerCard = {
+  background:"linear-gradient(90deg,#1d9bf0,#2dd4bf)",
+  padding:"35px",
+  borderRadius:"18px",
+  color:"white",
+  marginBottom:"30px"
+};
+
+const headerIcon = {
+  background:"rgba(255,255,255,0.2)",
+  padding:"12px",
+  borderRadius:"12px",
+  fontSize:"22px"
+};
+
+
+/* TABLE STYLES */
+
+const doctorCell = {
+  display:"flex",
+  alignItems:"center",
+  gap:"12px"
+};
+
+const avatar = {
+  width:"38px",
+  height:"38px",
+  borderRadius:"10px",
+  background:"#dbeafe",
+  display:"flex",
+  alignItems:"center",
+  justifyContent:"center",
+  color:"#0284c7"
+};
+
+const badge = {
+  background:"#e0f2fe",
+  color:"#0284c7",
+  padding:"6px 14px",
+  borderRadius:"20px",
+  fontSize:"13px",
+  fontWeight:"500"
+};
+
+const deleteIcon = {
+  color:"#ef4444",
+  cursor:"pointer"
+};
+
+export default Doctors;import { useEffect,useState } from "react"
+import API from "../../api/axios"
+import Layout from "../../components/Layout"
+
+import {
+ Table,
+ TableBody,
+ TableCell,
+ TableContainer,
+ TableHead,
+ TableRow,
+ Paper
+} from "@mui/material"
+
+import PersonIcon from "@mui/icons-material/Person"
+import EmailIcon from "@mui/icons-material/Email"
+import GroupsIcon from "@mui/icons-material/Groups"
+import PhoneIcon from "@mui/icons-material/Phone"
+
+function Patients(){
+
+ const [patients,setPatients] = useState([])
+
+ // Pagination state
+ const [currentPage,setCurrentPage] = useState(1)
+ const recordsPerPage = 5
+
+ const fetchPatients = async()=>{
+
+  const res = await API.get("/patients")
+
+  setPatients(res.data)
+
+ }
+
+ useEffect(()=>{
+  fetchPatients()
+ },[])
+
+ // Pagination logic
+ const indexOfLast = currentPage * recordsPerPage
+ const indexOfFirst = indexOfLast - recordsPerPage
+ const currentPatients = patients.slice(indexOfFirst,indexOfLast)
+
+ const totalPages = Math.ceil(patients.length / recordsPerPage)
+
+ return(
+
+  <Layout>
+
+   {/* HEADER CARD */}
+
+   <div className="patients-header">
+
+    <div className="patients-title">
+
+     <div className="patients-icon">
+      <GroupsIcon/>
+     </div>
+
+     <div>
+      <h2>Patients</h2>
+      <p>View and manage all registered patients</p>
+     </div>
+
+    </div>
+
+    <div className="patients-count">
+
+     <PersonIcon/>
+
+     <div>
+      <h3>{patients.length}</h3>
+      <span>Total Patients</span>
+     </div>
+
+    </div>
+
+   </div>
+
+
+   {/* TABLE */}
+
+   <TableContainer component={Paper} sx={{maxWidth:900}}>
+
+    <Table>
+
+     <TableHead>
+
+      <TableRow>
+       <TableCell><b>ID</b></TableCell>
+       <TableCell><b>Patient</b></TableCell>
+       <TableCell><b>Email</b></TableCell>
+       <TableCell><b>Phone</b></TableCell>
+      </TableRow>
+
+     </TableHead>
+
+     <TableBody>
+
+      {currentPatients.map(p=>(
+
+       <TableRow key={p.id}>
+
+        <TableCell>
+
+         <div className="patient-id">
+          {p.id}
+         </div>
+
+        </TableCell>
+
+        <TableCell>
+
+         <div className="patient-name">
+
+          <div className="patient-avatar">
+           <PersonIcon/>
+          </div>
+
+          {p.name}
+
+         </div>
+
+        </TableCell>
+
+        <TableCell>
+
+         <div className="patient-email">
+          <EmailIcon className="table-icon"/>
+          {p.email}
+         </div>
+
+        </TableCell>
+
+        <TableCell>
+
+         <div className="patient-phone">
+          <PhoneIcon className="table-icon"/>
+          {p.phone}
+         </div>
+
+        </TableCell>
+
+       </TableRow>
+
+      ))}
+
+     </TableBody>
+
+    </Table>
+
+   </TableContainer>
+
+
+   {/* Pagination */}
+
+   <div style={{display:"flex",justifyContent:"center",marginTop:"20px",gap:"10px"}}>
+
+    <button
+     disabled={currentPage===1}
+     onClick={()=>setCurrentPage(currentPage-1)}
+    >
+     Previous
+    </button>
+
+    <span>
+     Page {currentPage} of {totalPages || 1}
+    </span>
+
+    <button
+     disabled={currentPage===totalPages || totalPages===0}
+     onClick={()=>setCurrentPage(currentPage+1)}
+    >
+     Next
+    </button>
+
+   </div>
+
+  </Layout>
+
+ )
+
+}
+
+export default Patientsimport { useEffect, useState } from "react"
+import {
+ Table, TableBody, TableCell, TableContainer,
+ TableHead, TableRow, Paper, Button
+} from "@mui/material"
+
+import API from "../../api/axios"
+import { jwtDecode } from "jwt-decode"
+import { completeAppointment, approveAppointment, rejectAppointment } from "../../api/appointmentApi"
+import Layout from "../../components/Layout"
+
+import PersonIcon from "@mui/icons-material/Person"
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth"
+import AccessTimeIcon from "@mui/icons-material/AccessTime"
+import CheckCircleIcon from "@mui/icons-material/CheckCircle"
+import PendingIcon from "@mui/icons-material/Pending"
+import CancelIcon from "@mui/icons-material/Cancel"
+
+function DoctorAppointments(){
+
+ const [appointments,setAppointments] = useState([])
+ const [doctorId,setDoctorId] = useState(null)
+
+ const [currentPage,setCurrentPage] = useState(1)
+ const recordsPerPage = 5
+
+ useEffect(()=>{
+
+  const token = localStorage.getItem("token")
+  if(!token) return
+
+  const decoded = jwtDecode(token)
+  const id = decoded.id
+
+  setDoctorId(id)
+
+  fetchAppointments(id)
+
+ },[])
+
+ const fetchAppointments = async(id)=>{
+
+  const res = await API.get(`/appointments/doctor/${id}`)
+
+  setAppointments(res.data)
+
+ }
+
+ const complete = async(id)=>{
+
+  await completeAppointment(id)
+
+  fetchAppointments(doctorId)
+
+ }
+
+ /* NEW FUNCTION - APPROVE */
+
+ const approve = async(id)=>{
+
+  await approveAppointment(doctorId,id)
+
+  fetchAppointments(doctorId)
+
+ }
+
+ /* NEW FUNCTION - REJECT */
+
+ const reject = async(id)=>{
+
+  await rejectAppointment(doctorId,id)
+
+  fetchAppointments(doctorId)
+
+ }
+
+ // pagination
+ const indexOfLast = currentPage * recordsPerPage
+ const indexOfFirst = indexOfLast - recordsPerPage
+ const current = appointments.slice(indexOfFirst,indexOfLast)
+ const totalPages = Math.ceil(appointments.length / recordsPerPage)
+
+ const pending = appointments.filter(a=>a.status==="PENDING").length
+ const approved = appointments.filter(a=>a.status==="APPROVED").length
+ const completed = appointments.filter(a=>a.status==="COMPLETED").length
+
+ return(
+
+  <Layout>
+
+   {/* HEADER */}
+
+   <div style={{marginBottom:"30px"}}>
+
+    <h1 style={{marginBottom:"5px"}}>My Appointments</h1>
+
+    <p style={{color:"#6b7280"}}>
+     Manage your patient appointments
+    </p>
+
+   </div>
+
+
+   {/* STATS */}
+
+   <div style={{
+    display:"grid",
+    gridTemplateColumns:"repeat(4,1fr)",
+    gap:"20px",
+    marginBottom:"30px"
+   }}>
+
+    <StatCard
+     title="Pending"
+     value={pending}
+     color="#f59e0b"
+     icon={<PendingIcon/>}
+    />
+
+    <StatCard
+     title="Approved"
+     value={approved}
+     color="#10b981"
+     icon={<CheckCircleIcon/>}
+    />
+
+    <StatCard
+     title="Total"
+     value={appointments.length}
+     color="#3b82f6"
+     icon={<PersonIcon/>}
+    />
+
+    <StatCard
+     title="Completed"
+     value={completed}
+     color="#8b5cf6"
+     icon={<CheckCircleIcon/>}
+    />
+
+   </div>
+
+
+   {/* TABLE */}
+
+   <div style={{
+    background:"#fff",
+    borderRadius:"12px",
+    boxShadow:"0 4px 15px rgba(0,0,0,0.05)",
+    padding:"20px"
+   }}>
+
+    <h2 style={{marginBottom:"20px"}}>All Appointments</h2>
+
+    <TableContainer component={Paper} elevation={0}>
+
+     <Table>
+
+      <TableHead>
+
+       <TableRow>
+
+        <TableCell>ID</TableCell>
+        <TableCell>Patient</TableCell>
+        <TableCell>Date</TableCell>
+        <TableCell>Time</TableCell>
+        <TableCell>Status</TableCell>
+        <TableCell>Action</TableCell>
+
+       </TableRow>
+
+      </TableHead>
+
+
+      <TableBody>
+
+       {current.map(a=>(
+
+        <TableRow key={a.id}>
+
+         <TableCell>#{a.id}</TableCell>
+
+         <TableCell>
+
+          <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
+
+           <div style={{
+            width:"35px",
+            height:"35px",
+            borderRadius:"50%",
+            background:"#dbeafe",
+            display:"flex",
+            alignItems:"center",
+            justifyContent:"center",
+            fontWeight:"bold"
+           }}>
+            {a.patient?.name?.charAt(0)}
+           </div>
+
+           <div>
+
+            <div>{a.patient?.name}</div>
+
+            <small style={{color:"#6b7280"}}>
+             {a.patient?.email}
+            </small>
+
+           </div>
+
+          </div>
+
+         </TableCell>
+
+         <TableCell>
+
+          <div style={{display:"flex",alignItems:"center",gap:"6px"}}>
+           <CalendarMonthIcon fontSize="small"/>
+           {a.date}
+          </div>
+
+         </TableCell>
+
+         <TableCell>
+
+          <div style={{display:"flex",alignItems:"center",gap:"6px"}}>
+           <AccessTimeIcon fontSize="small"/>
+           {a.time}
+          </div>
+
+         </TableCell>
+
+
+         {/* STATUS */}
+
+         <TableCell>
+
+          <StatusBadge status={a.status}/>
+
+         </TableCell>
+
+
+         {/* ACTION */}
+
+         <TableCell>
+
+          {/* NEW APPROVE + REJECT BUTTONS */}
+
+          {a.status === "PENDING" && (
+
+           <div style={{display:"flex",gap:"10px"}}>
+
+            <Button
+             variant="contained"
+             color="success"
+             onClick={()=>approve(a.id)}
+            >
+             Approve
+            </Button>
+
+            <Button
+             variant="contained"
+             color="error"
+             onClick={()=>reject(a.id)}
+            >
+             Reject
+            </Button>
+
+           </div>
+
+          )}
+
+          {a.status === "APPROVED" && (
+
+           <Button
+            variant="contained"
+            color="primary"
+            onClick={()=>complete(a.id)}
+           >
+            Complete
+           </Button>
+
+          )}
+
+          {a.status !== "APPROVED" && a.status !== "PENDING" && (
+           <span style={{color:"#6b7280"}}>No actions</span>
+          )}
+
+         </TableCell>
+
+        </TableRow>
+
+       ))}
+
+      </TableBody>
+
+     </Table>
+
+    </TableContainer>
+
+   </div>
+
+
+   {/* PAGINATION */}
+
+   <div style={{
+    marginTop:"20px",
+    display:"flex",
+    justifyContent:"center",
+    gap:"10px"
+   }}>
+
+    <button
+     disabled={currentPage===1}
+     onClick={()=>setCurrentPage(currentPage-1)}
+    >
+     Previous
+    </button>
+
+    <span>
+     Page {currentPage} of {totalPages || 1}
+    </span>
+
+    <button
+     disabled={currentPage===totalPages || totalPages===0}
+     onClick={()=>setCurrentPage(currentPage+1)}
+    >
+     Next
+    </button>
+
+   </div>
+
+  </Layout>
+
+ )
+
+}
+
+
+/* STATUS BADGE */
+
+function StatusBadge({status}){
+
+ const styles={
+  PENDING:{background:"#fef3c7",color:"#b45309"},
+  APPROVED:{background:"#d1fae5",color:"#047857"},
+  REJECTED:{background:"#fee2e2",color:"#b91c1c"},
+  COMPLETED:{background:"#dbeafe",color:"#1d4ed8"}
+ }
+
+ const style=styles[status] || {}
+
+ return(
+
+  <span style={{
+   padding:"6px 12px",
+   borderRadius:"20px",
+   fontSize:"13px",
+   fontWeight:"600",
+   ...style
+  }}>
+   {status}
+  </span>
+
+ )
+
+}
+
+
+/* STAT CARD */
+
+function StatCard({title,value,color,icon}){
+
+ return(
+
+  <div style={{
+   border:`1px solid ${color}`,
+   borderRadius:"12px",
+   padding:"20px",
+   display:"flex",
+   alignItems:"center",
+   gap:"15px",
+   background:"#fff"
+  }}>
+
+   <div style={{
+    background:color,
+    color:"#fff",
+    width:"40px",
+    height:"40px",
+    borderRadius:"10px",
+    display:"flex",
+    alignItems:"center",
+    justifyContent:"center"
+   }}>
+    {icon}
+   </div>
+
+   <div>
+
+    <h2 style={{margin:0}}>{value}</h2>
+    <p style={{margin:0,color:"#6b7280"}}>{title}</p>
+
+   </div>
+
+  </div>
+
+ )
+
+}
+
+export default DoctorAppointmentsimport Layout from "../../components/Layout";
+import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { jwtDecode } from "jwt-decode";
+import API from "../../api/axios";
+import "../../styles/doctor.css";
+
+function DoctorDashboard(){
+
+ const [stats,setStats] = useState({
+  total:0,
+  completed:0,
+  pending:0
+ });
+
+ useEffect(()=>{
+
+  loadStats();
+
+ },[]);
+
+ const loadStats = async()=>{
+
+  try{
+
+   const token = localStorage.getItem("token");
+
+   const decoded = jwtDecode(token);
+
+   const doctorId = decoded.id;
+
+   const res = await API.get(`/appointments/doctor/${doctorId}`);
+
+   const appointments = res.data;
+
+   const completed = appointments.filter(a=>a.status==="COMPLETED").length;
+
+   const pending = appointments.filter(a=>a.status==="PENDING").length;
+
+   setStats({
+    total: appointments.length,
+    completed,
+    pending
+   });
+
+  }catch(err){
+   console.error(err);
+  }
+
+ };
+
+ return(
+
+  <Layout>
+
+   <h1 className="page-title">Doctor Dashboard</h1>
+
+   {/* Statistics */}
+
+   <div className="doctor-stats">
+
+    <div className="stat-card blue">
+
+     <h3>Total Appointments</h3>
+
+     <h1>{stats.total}</h1>
+
+     <p style={{ color: "rgba(255,255,255,0.9)" }}>
+  View all patient visits
+</p>
+
+    </div>
+
+    <div className="stat-card green">
+
+     <h3>Completed</h3>
+
+     <h1>{stats.completed}</h1>
+
+     <p style={{ color: "rgba(255,255,255,0.9)" }}>
+  Appointments completed successfully
+</p>
+
+    </div>
+
+    <div className="stat-card orange">
+
+     <h3>Pending</h3>
+
+     <h1>{stats.pending}</h1>
+
+     <p style={{ color: "rgba(255,255,255,0.9)" }}>
+  Appointments waiting for action
+</p>
+
+    </div>
+
+   </div>
+
+
+   {/* Quick Actions */}
+
+   <h2 className="section-title">Quick Actions</h2>
+
+   <div className="doctor-actions">
+
+    <Link to="/doctor/appointments" className="action-card">
+
+     <div className="icon">📋</div>
+
+     <h3>Appointments</h3>
+
+     <p>View and manage patient appointments</p>
+
+    </Link>
+
+
+    <Link to="/doctor/schedule" className="action-card">
+
+     <div className="icon">🕒</div>
+
+     <h3>Manage Schedule</h3>
+
+     <p>Set availability and consultation slots</p>
+
+    </Link>
+
+   </div>
+
+  </Layout>
+
+ )
+
+}
+
+export default DoctorDashboard;import { useEffect, useState } from "react";
+import Layout from "../../components/Layout";
+import API from "../../api/axios";
+import StarRating from "../../components/StarRating";
+
+function DoctorReviews(){
+
+ const [reviews,setReviews] = useState([]);
+ const [avg,setAvg] = useState(0);
+ const [counts,setCounts] = useState({5:0,4:0,3:0,2:0,1:0});
+
+ const user = JSON.parse(localStorage.getItem("user"));
+
+ const doctorId = user?.id;
+ const doctorName = user?.name;
+
+ useEffect(()=>{
+
+  if(!doctorId) return;
+
+  loadReviews();
+
+ },[doctorId]);
+
+ const loadReviews = async ()=>{
+
+  try{
+
+   const res = await API.get(`/reviews/doctor/${doctorId}`);
+   const data = res.data;
+
+   setReviews(data);
+
+   if(data.length){
+
+    const avgRating =
+     data.reduce((s,r)=>s+r.rating,0)/data.length;
+
+    setAvg(avgRating);
+
+    const c = {5:0,4:0,3:0,2:0,1:0};
+
+    data.forEach(r=>{
+      if(c[r.rating] !== undefined){
+        c[r.rating]++;
+      }
+    });
+
+    setCounts(c);
+
+   }else{
+
+    setAvg(0);
+    setCounts({5:0,4:0,3:0,2:0,1:0});
+
+   }
+
+  }catch(err){
+
+   console.error(err);
+
+   setReviews([]);
+   setAvg(0);
+   setCounts({5:0,4:0,3:0,2:0,1:0});
+
+  }
+
+ };
+
+ const total = reviews.length;
+
+ const percent = (star)=> total ? (counts[star]/total)*100 : 0;
+
+ if(!doctorId){
+  return(
+   <Layout>
+    <p>Loading doctor...</p>
+   </Layout>
+  );
+ }
+
+ return(
+
+  <Layout>
+
+   <h1 style={{marginBottom:"25px"}}>My Reviews</h1>
+
+   <div style={{
+     display:"grid",
+     gridTemplateColumns:"1fr 1fr",
+     gap:"20px"
+   }}>
+
+{/* LEFT CARD */}
+
+<div style={card}>
+
+ <div style={{display:"flex",gap:"15px",alignItems:"center"}}>
+
+  <div style={avatar}>
+   {doctorName?.charAt(0)}
+  </div>
+
+  <div>
+   <h3 style={{margin:0}}>Your Rating</h3>
+   <p style={{margin:0,color:"#777"}}>Dr. {doctorName}</p>
+  </div>
+
+ </div>
+
+ <div style={{display:"flex",alignItems:"center",gap:"15px",marginTop:"20px"}}>
+
+  <div style={{fontSize:"55px",fontWeight:"700"}}>
+   ⭐ {Number(avg).toFixed(1)}
+  </div>
+
+  <div>{total} Reviews</div>
+
+ </div>
+
+ {/* PROGRESS BARS */}
+
+ {[5,4,3,2,1].map(star=>(
+  <div key={star} style={{marginTop:"10px"}}>
+
+   <div style={{fontSize:"13px"}}>{star} Stars</div>
+
+   <div style={progressBg}>
+    <div style={{
+      ...progressFill,
+      width:`${percent(star)}%`
+    }}/>
+   </div>
+
+  </div>
+ ))}
+
+ {/* FOOTER */}
+
+ <div style={{
+   marginTop:"25px",
+   display:"flex",
+   justifyContent:"space-between",
+   fontWeight:"600"
+ }}>
+  <span>Total Patients {total*5}</span>
+  <span>Approval Rate 92%</span>
+ </div>
+
+</div>
+
+
+{/* RIGHT CARD */}
+
+<div style={card}>
+
+ <h3>Recent Reviews</h3>
+
+ {reviews.length === 0 && (
+  <p style={{color:"#888",marginTop:"10px"}}>
+   No reviews yet
+  </p>
+ )}
+
+ {reviews.slice(0,5).map(r=>(
+  <div key={r.id} style={{
+    borderBottom:"1px solid #eee",
+    padding:"12px 0"
+  }}>
+
+   <StarRating rating={r.rating}/>
+
+   <p style={{margin:"5px 0"}}>{r.comment}</p>
+
+   <small style={{color:"#888"}}>
+    {r.date}
+   </small>
+
+  </div>
+ ))}
+
+</div>
+
+   </div>
+
+  </Layout>
+
+ );
+
+}
+
+const card = {
+ background:"white",
+ padding:"25px",
+ borderRadius:"14px",
+ boxShadow:"0 5px 15px rgba(0,0,0,0.08)"
+};
+
+const avatar = {
+ width:"65px",
+ height:"65px",
+ borderRadius:"12px",
+ background:"#e0f2fe",
+ display:"flex",
+ alignItems:"center",
+ justifyContent:"center",
+ fontSize:"28px",
+ fontWeight:"700",
+ color:"#0284c7"
+};
+
+const progressBg = {
+ height:"8px",
+ background:"#eee",
+ borderRadius:"10px"
+};
+
+const progressFill = {
+ height:"8px",
+ background:"#f59e0b",
+ borderRadius:"10px"
+};
+
+export default DoctorReviews;import { useState, useEffect } from "react";
+import Layout from "../../components/Layout";
+import { addSchedule } from "../../api/scheduleApi";
+import API from "../../api/axios";
+import { jwtDecode } from "jwt-decode";
+
+function DoctorSchedule() {
+
+  const token = localStorage.getItem("token");
+  const decoded = jwtDecode(token);
+  const doctorId = decoded.id;
+
+  const [form, setForm] = useState({
+    doctorId: doctorId,
+    dayOfWeek: "Monday",
+    startTime: "",
+    endTime: "",
+    slotDuration: 30
+  });
+
+  const [schedules, setSchedules] = useState([]);
+  const [editingId, setEditingId] = useState(null);
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  // Load schedules
+  const loadSchedules = async () => {
+    try {
+      const res = await API.get(`/schedule/doctor/${doctorId}`);
+      setSchedules(res.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    loadSchedules();
+  }, [doctorId]);
+
+  // Save / Update schedule
+  const submit = async (e) => {
+
+    e.preventDefault();
+
+    try {
+
+      const payload = {
+        ...form,
+        dayOfWeek: form.dayOfWeek.toUpperCase()
+      };
+
+      if (editingId) {
+
+        await API.put(
+          `/schedule/${editingId}`,
+          payload,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }
+        );
+
+        alert("Schedule updated successfully");
+        setEditingId(null);
+
+      } else {
+
+        await addSchedule(payload);
+        alert("Schedule saved successfully");
+
+      }
+
+      setForm({
+        doctorId: doctorId,
+        dayOfWeek: "Monday",
+        startTime: "",
+        endTime: "",
+        slotDuration: 30
+      });
+
+      loadSchedules();
+
+    } catch (err) {
+
+      console.error(err);
+      alert("Failed to save schedule");
+
+    }
+
+  };
+
+  // Edit schedule
+  const editSchedule = (schedule) => {
+
+    setEditingId(schedule.id);
+
+    setForm({
+      doctorId: schedule.doctorId,
+      dayOfWeek: schedule.dayOfWeek,
+      startTime: schedule.startTime,
+      endTime: schedule.endTime,
+      slotDuration: schedule.slotDuration
+    });
+
+  };
+
+  // Delete schedule
+  const deleteSchedule = async (id) => {
+
+    if (!window.confirm("Delete this schedule?")) return;
+
+    try {
+
+      await API.delete(
+        `/schedule/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        }
+      );
+
+      alert("Schedule deleted");
+      loadSchedules();
+
+    } catch (err) {
+
+      console.error(err);
+      alert("Delete failed");
+
+    }
+
+  };
+
+  return (
+
+    <Layout>
+
+      {/* HEADER CARD */}
+
+      <div style={headerCard}>
+
+        <div style={{display:"flex",alignItems:"center",gap:"15px"}}>
+
+          <div style={headerIcon}>
+            📅
+          </div>
+
+          <div>
+
+            <h1 style={{margin:0}}>My Schedule</h1>
+
+            <p style={{margin:"5px 0 0",opacity:0.9}}>
+              Manage your weekly availability for patient appointments
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      {/* FORM CARD */}
+
+      <div style={formCard}>
+
+        <form onSubmit={submit} style={{display:"grid",gap:"18px"}}>
+
+          <select
+            name="dayOfWeek"
+            value={form.dayOfWeek}
+            onChange={handleChange}
+            style={inputStyle}
+          >
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+          </select>
+
+          <input
+            type="time"
+            name="startTime"
+            value={form.startTime}
+            onChange={handleChange}
+            required
+            style={inputStyle}
+          />
+
+          <input
+            type="time"
+            name="endTime"
+            value={form.endTime}
+            onChange={handleChange}
+            required
+            style={inputStyle}
+          />
+
+          <input
+            type="number"
+            name="slotDuration"
+            placeholder="Slot Duration"
+            value={form.slotDuration}
+            onChange={handleChange}
+            style={inputStyle}
+          />
+
+          <button type="submit" style={buttonStyle}>
+            {editingId ? "Update Schedule" : "Save Schedule"}
+          </button>
+
+        </form>
+
+      </div>
+
+
+      {/* Saved schedules */}
+
+      <h2 style={{ marginTop: "40px" }}>Saved Schedules</h2>
+
+      <table className="schedule-table">
+
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Slot</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {schedules.length === 0 ? (
+
+            <tr>
+              <td colSpan="5">No schedules found</td>
+            </tr>
+
+          ) : (
+
+            schedules.map((s) => (
+
+              <tr key={s.id}>
+
+                <td>{s.dayOfWeek}</td>
+                <td>{s.startTime}</td>
+                <td>{s.endTime}</td>
+                <td>{s.slotDuration} mins</td>
+
+                <td>
+
+                  <button
+                    type="button"
+                    className="edit-btn"
+                    onClick={() => editSchedule(s)}
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    type="button"
+                    className="delete-btn"
+                    onClick={() => deleteSchedule(s.id)}
+                  >
+                    Delete
+                  </button>
+
+                </td>
+
+              </tr>
+
+            ))
+
+          )}
+
+        </tbody>
+
+      </table>
+
+
+      {/* Weekly Visual Schedule */}
+
+      <h2 style={{ marginTop: "40px" }}>Weekly Schedule</h2>
+
+      <div className="calendar-grid">
+
+        {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map(day => {
+
+          const daySchedules = schedules.filter(
+            s => s.dayOfWeek === day || s.dayOfWeek === day.toUpperCase()
+          );
+
+          return (
+
+            <div key={day} className="calendar-day">
+
+              <h3>{day}</h3>
+
+              {daySchedules.length === 0 ? (
+
+                <p>No schedule</p>
+
+              ) : daySchedules.map(s => (
+
+                <div key={s.id} className="calendar-slot">
+                  {s.startTime} - {s.endTime}
+                </div>
+
+              ))}
+
+            </div>
+
+          );
+
+        })}
+
+      </div>
+
+    </Layout>
+
+  );
+
+}
+
+
+/* STYLES */
+
+const headerCard = {
+  background:"linear-gradient(90deg,#1d9bf0,#2dd4bf)",
+  padding:"35px",
+  borderRadius:"18px",
+  color:"white",
+  marginBottom:"30px"
+};
+
+const headerIcon = {
+  background:"rgba(255,255,255,0.2)",
+  padding:"12px",
+  borderRadius:"12px",
+  fontSize:"20px"
+};
+
+const formCard = {
+  background:"#fff",
+  padding:"35px",
+  borderRadius:"16px",
+  boxShadow:"0 10px 25px rgba(0,0,0,0.05)",
+  maxWidth:"900px",
+  marginBottom:"30px"
+};
+
+const inputStyle = {
+  padding:"12px",
+  borderRadius:"10px",
+  border:"1px solid #d1d5db",
+  fontSize:"14px",
+  width:"100%"
+};
+
+const buttonStyle = {
+  background:"#2563eb",
+  color:"#fff",
+  border:"none",
+  padding:"14px",
+  borderRadius:"10px",
+  fontSize:"16px",
+  fontWeight:"600",
+  cursor:"pointer"
+};
+
+export default DoctorSchedule;import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import Layout from "../../components/Layout";
+import { addReview } from "../../api/reviewApi";
+import "../../styles/patient.css";
+import { getDoctors } from "../../api/doctorApi";
+import { jwtDecode } from "jwt-decode";
+
+function AddReview(){
+
+ const navigate = useNavigate()
+
+ const [doctorId,setDoctorId] = useState("")
+ const [patientId,setPatientId] = useState("")
+ const [rating,setRating] = useState(0)
+ const [comment,setComment] = useState("")
+ const [doctors,setDoctors] = useState([])
+
+ // LOAD DOCTORS
+ useEffect(()=>{
+  getDoctors()
+   .then(res=>{
+    setDoctors(res.data)
+   })
+   .catch(err=>{
+    console.error("Error loading doctors:",err)
+   })
+
+  // GET PATIENT ID FROM TOKEN
+  const token = localStorage.getItem("token")
+
+  if(token){
+   try{
+    const decoded = jwtDecode(token)
+    setPatientId(decoded.id)
+   }
+   catch(err){
+    console.error("Token decode error:",err)
+   }
+  }
+
+ },[])
+
+ const submitReview = async ()=>{
+
+  if(!doctorId || !patientId || !rating){
+   alert("Please fill all fields")
+   return
+  }
+
+  try{
+
+   await addReview({
+    doctorId,
+    patientId,
+    rating,
+    comment
+   })
+
+   alert("Review submitted")
+
+   navigate("/patient")
+
+  }catch(err){
+   console.error(err)
+   alert("Error submitting review")
+  }
+
+ }
+
+ return(
+
+  <Layout>
+
+   {/* HEADER */}
+
+   <div style={{marginBottom:"30px"}}>
+
+    <button
+     className="back-btn"
+     onClick={()=>navigate("/patient")}
+    >
+     ←
+    </button>
+
+    <h1 style={{marginBottom:"4px"}}>Add Review</h1>
+
+    <p style={{color:"#64748b"}}>
+     Share your experience with a doctor
+    </p>
+
+   </div>
+
+
+   {/* REVIEW CARD */}
+
+   <div style={{
+    maxWidth:"850px",
+    margin:"0 auto",
+    background:"#ffffff",
+    borderRadius:"14px",
+    boxShadow:"0 6px 18px rgba(0,0,0,0.08)",
+    overflow:"hidden"
+   }}>
+
+    {/* CARD HEADER */}
+
+    <div style={{
+     background:"#f7f1e5",
+     padding:"22px",
+     borderBottom:"1px solid #e5e7eb",
+     display:"flex",
+     alignItems:"center",
+     gap:"12px"
+    }}>
+
+     <div style={{
+      width:"40px",
+      height:"40px",
+      borderRadius:"10px",
+      background:"#fde68a",
+      display:"flex",
+      alignItems:"center",
+      justifyContent:"center",
+      fontSize:"18px"
+     }}>
+      ⭐
+     </div>
+
+     <div>
+
+      <h2 style={{margin:0}}>Write Your Review</h2>
+
+      <p style={{margin:0,color:"#64748b"}}>
+       Help others by sharing your experience
+      </p>
+
+     </div>
+
+    </div>
+
+
+    {/* FORM BODY */}
+
+    <div style={{
+     padding:"30px",
+     display:"flex",
+     flexDirection:"column",
+     gap:"22px"
+    }}>
+
+
+     {/* DOCTOR SELECT */}
+
+     <div className="form-group">
+
+      <label>Select Doctor</label>
+
+      <select
+ value={doctorId}
+ onChange={(e)=>setDoctorId(e.target.value)}
+ style={{
+  width:"100%",
+  padding:"12px",
+  borderRadius:"8px",
+  border:"1px solid #d1d5db",
+  fontSize:"14px",
+  background:"#fff"
+ }}
+>
+
+ <option value="">Select Doctor</option>
+
+ {doctors.map(doc=>(
+  <option key={doc.id} value={doc.id}>
+   Dr. {doc.name} - {doc.specialization}
+  </option>
+ ))}
+
+</select>
+
+     </div>
+
+
+     {/* PATIENT ID */}
+
+     <div className="form-group">
+
+      <label>Patient ID</label>
+
+      <input
+       type="number"
+       placeholder="Patient ID"
+       value={patientId}
+       readOnly
+      />
+
+     </div>
+
+
+     {/* RATING */}
+
+     <div className="form-group">
+
+      <label>Your Rating</label>
+
+      <div style={{
+       background:"#f8fafc",
+       padding:"15px",
+       borderRadius:"10px",
+       display:"flex",
+       alignItems:"center",
+       gap:"10px"
+      }}>
+
+       {[1,2,3,4,5].map((star)=>(
+        <span
+         key={star}
+         className={rating >= star ? "star active" : "star"}
+         onClick={()=>setRating(star)}
+         style={{
+          fontSize:"28px",
+          cursor:"pointer"
+         }}
+        >
+         ★
+        </span>
+       ))}
+
+       <span style={{marginLeft:"10px",fontWeight:"600"}}>
+        {rating}/5
+       </span>
+
+      </div>
+
+      <small style={{color:"#64748b"}}>
+       Click to rate
+      </small>
+
+     </div>
+
+
+     {/* COMMENT */}
+
+     <div className="form-group">
+
+      <label>Your Feedback</label>
+
+      <textarea
+       rows="5"
+       maxLength="500"
+       placeholder="Share details about your experience with this doctor..."
+       value={comment}
+       onChange={(e)=>setComment(e.target.value)}
+      />
+
+      <div style={{
+       textAlign:"right",
+       fontSize:"12px",
+       color:"#64748b"
+      }}>
+       {comment.length}/500 characters
+      </div>
+
+     </div>
+
+
+     {/* SUBMIT BUTTON */}
+
+     <button
+      className="submit-review"
+      onClick={submitReview}
+      style={{
+       background:"#7bb6d4",
+       padding:"14px",
+       borderRadius:"10px",
+       border:"none",
+       color:"#fff",
+       fontSize:"16px",
+       fontWeight:"600",
+       cursor:"pointer"
+      }}
+     >
+      ✈ Submit Review
+     </button>
+
+    </div>
+
+   </div>
+
+  </Layout>
+
+ )
+
+}
+
+export default AddReviewimport { useEffect, useState } from "react"
+import Layout from "../../components/Layout"
+//import BackButton from "../../components/BackButton"
+import { getDoctors } from "../../api/doctorApi"
+import { bookAppointment } from "../../api/appointmentApi"
+import { getDoctorSchedule } from "../../api/scheduleApi"
+import API from "../../api/axios"
+import { jwtDecode } from "jwt-decode"
+
+export default function BookAppointment(){
+
+ const [doctorId,setDoctorId] = useState("")
+ const [date,setDate] = useState("")
+ const [time,setTime] = useState("")
+
+ const [doctors,setDoctors] = useState([])
+ const [schedule,setSchedule] = useState([])
+
+ const [slots,setSlots] = useState([])
+ const [hasScheduleForDay,setHasScheduleForDay] = useState(false)
+
+ const token = localStorage.getItem("token")
+ const decoded = token ? jwtDecode(token) : null
+ const patientId = decoded?.id
+
+ useEffect(()=>{
+  getDoctors().then(res=>{
+   setDoctors(res.data)
+  })
+ },[])
+
+ const loadSchedule = async(id)=>{
+  try{
+   const res = await getDoctorSchedule(id)
+   const schedules = res.data || []
+   setSchedule(schedules)
+
+   if(date){
+    generateSlots(date, schedules, id)
+   }
+
+  }catch(err){
+   console.error(err)
+   setSchedule([])
+  }
+ }
+
+ const generateSlots = async(selectedDate, schedulesOverride=null, docId=null)=>{
+
+  const id = docId || doctorId
+  if(!id) return
+
+  const schedules = schedulesOverride || schedule
+
+  const day = new Date(selectedDate)
+   .toLocaleDateString("en-US",{weekday:"long"})
+   .toUpperCase()
+
+  const daySchedules = schedules.filter(
+   s=>s.dayOfWeek.toUpperCase() === day
+  )
+
+  if(daySchedules.length === 0){
+   setHasScheduleForDay(false)
+   setSlots([])
+   return
+  }
+
+  setHasScheduleForDay(true)
+
+  let slotList=[]
+
+  daySchedules.forEach(s=>{
+
+   const start = s.startTime.substring(0,5)
+   const end = s.endTime.substring(0,5)
+
+   if(start >= end) return
+
+   const duration = s.slotDuration || 30
+   let current = start
+
+   while(current < end){
+
+    slotList.push(current)
+
+    const [h,m] = current.split(":").map(Number)
+
+    const d = new Date()
+    d.setHours(h)
+    d.setMinutes(m + duration)
+
+    const newH = String(d.getHours()).padStart(2,"0")
+    const newM = String(d.getMinutes()).padStart(2,"0")
+
+    current = `${newH}:${newM}`
+   }
+
+  })
+
+  slotList = [...new Set(slotList)].sort()
+
+  try{
+
+   const res = await API.get(`/appointments/doctor/${id}`)
+
+   const booked = res.data
+    .filter(a=>a.date === selectedDate)
+    .map(a=>a.time ? a.time.substring(0,5) : null)
+
+   const available = slotList.filter(
+    slot => !booked.includes(slot)
+   )
+
+   setSlots(available)
+
+  }catch(err){
+   console.error(err)
+   setSlots(slotList)
+  }
+
+ }
+
+ const book = async()=>{
+
+  if(!doctorId || !date || !time){
+   alert("Please select doctor, date and time")
+   return
+  }
+  try {
+
+    const formattedDate = new Date(date).toISOString().split("T")[0];
+
+    const formattedTime = new Date(`1970-01-01T${time}`)
+      .toTimeString()
+      .split(" ")[0];
+
+    await bookAppointment({
+      doctorId,
+      patientId,
+      date: formattedDate,
+      time: formattedTime
+    });
+
+
+  
+   alert("Appointment booked successfully. SMS confirmation sent.");
+
+   setTime("")
+   generateSlots(date, schedule, doctorId)
+
+  }catch(err){
+
+   console.error(err)
+
+   alert(
+    err.response?.data?.error ||
+    err.response?.data?.message ||
+    "Booking failed"
+   )
+
+  }
+
+ }
+
+ return(
+
+  <Layout>
+
+
+
+   <div style={{marginBottom:"30px"}}>
+
+    <h1 style={{marginBottom:"5px"}}>Book Appointment</h1>
+
+    <p style={{color:"#6b7280"}}>
+     Schedule a visit with one of our specialists
+    </p>
+
+   </div>
+
+   <div style={{
+    display:"flex",
+    alignItems:"center",
+    justifyContent:"center",
+    gap:"30px",
+    marginBottom:"35px"
+   }}>
+
+    <Step number="1" text="Select Doctor"/>
+    <Step number="2" text="Choose Date"/>
+    <Step number="3" text="Pick Time"/>
+
+   </div>
+
+   <div style={{
+    maxWidth:"850px",
+    margin:"0 auto",
+    background:"#ffffff",
+    borderRadius:"14px",
+    boxShadow:"0 6px 18px rgba(0,0,0,0.08)",
+    overflow:"hidden"
+   }}>
+
+    <div style={{
+     background:"#e6f2f8",
+     padding:"22px",
+     borderBottom:"1px solid #dbeafe",
+     display:"flex",
+     alignItems:"center",
+     gap:"12px"
+    }}>
+
+     <div style={{
+      width:"42px",
+      height:"42px",
+      borderRadius:"10px",
+      background:"#cfe8f3",
+      display:"flex",
+      alignItems:"center",
+      justifyContent:"center",
+      fontSize:"20px"
+     }}>
+      📅
+     </div>
+
+     <div>
+
+      <h3 style={{margin:0}}>Appointment Details</h3>
+
+      <p style={{margin:0,color:"#64748b"}}>
+       Fill in the details below to book your appointment
+      </p>
+
+     </div>
+
+    </div>
+
+    <div style={{
+     padding:"30px",
+     display:"flex",
+     flexDirection:"column",
+     gap:"22px"
+    }}>
+
+     <div style={{display:"flex",flexDirection:"column",gap:"6px"}}>
+
+      <label style={{fontWeight:"600"}}>Select Doctor</label>
+
+      <select
+       value={doctorId}
+       onChange={(e)=>{
+
+        const id = e.target.value
+
+        setDoctorId(id)
+        setDate("")
+        setTime("")
+        setSlots([])
+        setHasScheduleForDay(false)
+
+        if(id){
+         loadSchedule(id)
+        }
+
+       }}
+       style={{
+        height:"48px",
+        padding:"10px",
+        borderRadius:"10px",
+        border:"1px solid #d1d5db"
+       }}
+      >
+
+       <option value="">Choose a doctor...</option>
+
+       {doctors.map(d=>(
+        <option key={d.id} value={d.id}>
+         Dr. {d.name}
+        </option>
+       ))}
+
+      </select>
+
+     </div>
+
+     <div style={{display:"flex",flexDirection:"column",gap:"6px"}}>
+
+      <label style={{fontWeight:"600"}}>Select Date</label>
+
+      <input
+       type="date"
+       min={new Date().toISOString().split("T")[0]}
+       value={date}
+       style={{
+        height:"48px",
+        padding:"10px",
+        borderRadius:"10px",
+        border:"1px solid #d1d5db"
+       }}
+       onChange={(e)=>{
+
+        const selected = e.target.value
+
+        setDate(selected)
+        setTime("")
+
+        if(schedule.length > 0 && doctorId){
+         generateSlots(selected, schedule, doctorId)
+        }
+
+       }}
+      />
+
+     </div>
+
+     {hasScheduleForDay && slots.length > 0 && (
+
+      <div>
+
+       <div style={{fontWeight:"600",marginBottom:"10px"}}>
+        Select Time Slot
+       </div>
+
+       <div style={{
+        display:"flex",
+        flexWrap:"wrap",
+        gap:"10px"
+       }}>
+
+        {slots.map((slot,i)=>(
+
+         <button
+          key={i}
+          onClick={()=>setTime(slot)}
+          style={{
+           padding:"10px 14px",
+           borderRadius:"8px",
+           border: time === slot ? "2px solid #2563eb" : "1px solid #ccc",
+           background: time === slot ? "#2563eb" : "#fff",
+           color: time === slot ? "#fff" : "#333",
+           cursor:"pointer"
+          }}
+         >
+          {slot}
+         </button>
+
+        ))}
+
+       </div>
+
+      </div>
+
+     )}
+
+     {!hasScheduleForDay && date && (
+
+      <div style={{display:"flex",flexDirection:"column",gap:"6px"}}>
+
+       <label style={{fontWeight:"600"}}>Select Time</label>
+
+       <input
+        type="time"
+        value={time}
+        onChange={(e)=>setTime(e.target.value)}
+        style={{
+         height:"48px",
+         padding:"10px",
+         borderRadius:"10px",
+         border:"1px solid #d1d5db"
+        }}
+       />
+
+      </div>
+
+     )}
+
+     <button
+      disabled={!doctorId || !date || !time}
+      onClick={book}
+      style={{
+       marginTop:"10px",
+       alignSelf:"center",
+       width:"260px",
+       padding:"14px",
+       borderRadius:"12px",
+       border:"none",
+       background:"#7bb6d4",
+       color:"#fff",
+       fontSize:"16px",
+       fontWeight:"600",
+       cursor:"pointer"
+      }}
+     >
+      Confirm Appointment
+     </button>
+
+    </div>
+
+   </div>
+
+  </Layout>
+
+ )
+}
+
+function Step({number,text}){
+ return(
+  <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
+   <div style={{
+    width:"40px",
+    height:"40px",
+    borderRadius:"50%",
+    background:"#eef2f7",
+    display:"flex",
+    alignItems:"center",
+    justifyContent:"center",
+    fontWeight:"bold"
+   }}>
+    {number}
+   </div>
+   <span>{text}</span>
+  </div>
+ )
+}import { useEffect, useState } from "react";
+import Layout from "../../components/Layout";
+import { getPatientRecords } from "../../api/medicalApi";
+import { useNavigate } from "react-router-dom";
+//import BackButton from "../../components/BackButton";
+import { jwtDecode } from "jwt-decode"; // ✅ added
+
+function MedicalRecords() {
+
+  const navigate = useNavigate();
+  const [records, setRecords] = useState([]);
+
+  // Pagination state
+  const [currentPage,setCurrentPage] = useState(1);
+  const recordsPerPage = 5;
+
+  useEffect(() => {
+    loadRecords();
+  }, []);
+
+  const loadRecords = async () => {
+
+    // ❌ old code
+    // const id = localStorage.getItem("userId");
+
+    // ✅ FIX: get id from JWT token
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      console.error("User ID missing");
+      return;
+    }
+
+    let id;
+
+    try{
+      const decoded = jwtDecode(token);
+      id = decoded.id;
+    }
+    catch(err){
+      console.error("Token decode error:",err);
+      return;
+    }
+
+    if (!id) {
+      console.error("User ID missing");
+      return;
+    }
+
+    try {
+
+      const res = await getPatientRecords(id);
+      setRecords(res.data);
+
+    } catch (err) {
+
+      console.error("Error loading records:", err);
+
+    }
+
+  };
+
+  // Pagination logic
+  const indexOfLast = currentPage * recordsPerPage;
+  const indexOfFirst = indexOfLast - recordsPerPage;
+  const currentRecords = records.slice(indexOfFirst,indexOfLast);
+
+  const totalPages = Math.ceil(records.length / recordsPerPage);
+
+  return (
+
+    <Layout>
+
+        
+
+      <h1 className="page-title">Medical Records</h1>
+
+      <div className="table-container">
+
+        {records.length === 0 ? (
+
+          <div className="empty">
+            No medical records uploaded
+          </div>
+
+        ) : (
+
+          <table className="records-table">
+
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>File</th>
+                <th>Date</th>
+                <th>Download</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {currentRecords.map((r) => (
+                <tr key={r.id}>
+
+                  <td>{r.id}</td>
+                  <td>{r.fileName}</td>
+                  <td>{r.uploadDate}</td>
+
+                  <td>
+
+                    <button
+                      className="btn-download"
+                      onClick={() =>
+                        window.open(
+                          `http://localhost:8080/api/medical-records/download/${r.id}`
+                        )
+                      }
+                    >
+                      Download
+                    </button>
+
+                  </td>
+
+                </tr>
+              ))}
+
+            </tbody>
+
+          </table>
+
+        )}
+
+      </div>
+
+      {/* Pagination */}
+      <div style={{display:"flex",justifyContent:"center",marginTop:"20px",gap:"10px"}}>
+
+        <button
+         disabled={currentPage===1}
+         onClick={()=>setCurrentPage(currentPage-1)}
+        >
+         Previous
+        </button>
+
+        <span>
+         Page {currentPage} of {totalPages || 1}
+        </span>
+
+        <button
+         disabled={currentPage===totalPages || totalPages===0}
+         onClick={()=>setCurrentPage(currentPage+1)}
+        >
+         Next
+        </button>
+
+      </div>
+
+    </Layout>
+
+  );
+
+}
+
+export default MedicalRecords;import { useEffect, useState } from "react";
+import Layout from "../../components/Layout";
+import { jwtDecode } from "jwt-decode";
+import API from "../../api/axios";
+import { updateAppointment, cancelAppointment } from "../../api/appointmentApi";
+import { Button } from "@mui/material";
+
+function MyAppointments(){
+
+ const [appointments,setAppointments] = useState([]);
+
+ const [currentPage,setCurrentPage] = useState(1);
+ const recordsPerPage = 5;
+
+ const token = localStorage.getItem("token");
+ const decoded = token ? jwtDecode(token) : null;
+ const patientId = decoded?.id;
+
+ const loadAppointments = async () => {
+
+  try{
+
+   const res = await API.get(`/appointments/patient/${patientId}`);
+   setAppointments(res.data);
+
+  }catch(err){
+
+   console.error("Error fetching appointments",err);
+
+  }
+
+ };
+
+ useEffect(()=>{
+
+  if(patientId){
+   loadAppointments();
+  }
+
+ },[patientId]);
+
+ const handleUpdate = async (appointment) => {
+
+  const newDate = prompt("Enter new date", appointment.date);
+  const newTime = prompt("Enter new time", appointment.time);
+
+  if(!newDate || !newTime) return;
+
+  try{
+
+   await updateAppointment(appointment.id,{
+    doctorId: appointment.doctor.id,
+    patientId: appointment.patient.id,
+    date: newDate,
+    time: newTime
+   });
+
+   loadAppointments();
+
+  }catch(err){
+
+   alert(err.response?.data?.message || "Update failed");
+
+  }
+
+ };
+
+ const handleCancel = async (id) => {
+
+  if(!window.confirm("Cancel this appointment?")) return;
+
+  try{
+
+   await cancelAppointment(id);
+   loadAppointments();
+
+  }catch(err){
+
+   alert(err.response?.data?.message || "Cancel failed");
+
+  }
+
+ };
+
+
+ // Pagination logic
+ const indexOfLast = currentPage * recordsPerPage;
+ const indexOfFirst = indexOfLast - recordsPerPage;
+ const currentAppointments = appointments.slice(indexOfFirst,indexOfLast);
+
+ const totalPages = Math.ceil(appointments.length / recordsPerPage);
+
+
+ // Stats calculations
+ const upcomingCount = appointments.filter(a=>a.status==="APPROVED").length;
+ const pendingCount = appointments.filter(a=>a.status==="PENDING").length;
+ const completedCount = appointments.filter(a=>a.status==="COMPLETED").length;
+
+ return(
+
+  <Layout>
+
+   {/* HEADER */}
+
+   <div style={{marginBottom:"25px"}}>
+
+    <h1 style={{marginBottom:"5px"}}>My Appointments</h1>
+
+    <p style={{color:"#64748b"}}>
+     View and manage your appointment history
+    </p>
+
+   </div>
+
+
+   {/* STATS */}
+
+   <div style={{
+    display:"grid",
+    gridTemplateColumns:"repeat(4,1fr)",
+    gap:"20px",
+    marginBottom:"30px"
+   }}>
+
+    <StatCard title="Total" value={appointments.length} color="#dbeafe"/>
+
+    <StatCard title="Upcoming" value={upcomingCount} color="#d1fae5"/>
+
+    <StatCard title="Pending" value={pendingCount} color="#fef3c7"/>
+
+    <StatCard title="Completed" value={completedCount} color="#ede9fe"/>
+
+   </div>
+
+
+   {/* HISTORY CARD */}
+
+   <div style={{
+    background:"#fff",
+    borderRadius:"14px",
+    boxShadow:"0 4px 12px rgba(0,0,0,0.05)",
+    overflow:"hidden"
+   }}>
+
+    <div style={{
+     padding:"18px 22px",
+     borderBottom:"1px solid #e5e7eb",
+     display:"flex",
+     alignItems:"center",
+     gap:"10px"
+    }}>
+
+     <div style={{
+      width:"40px",
+      height:"40px",
+      background:"#e0f2fe",
+      borderRadius:"10px",
+      display:"flex",
+      alignItems:"center",
+      justifyContent:"center"
+     }}>
+      📅
+     </div>
+
+     <h2 style={{margin:0}}>Appointment History</h2>
+
+    </div>
+
+
+    {/* TABLE */}
+
+    <div className="table-container">
+
+     <table className="records-table">
+
+      <thead>
+
+       <tr>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+       </tr>
+
+      </thead>
+
+      <tbody>
+
+       {currentAppointments.map((a)=>(
+
+        <tr key={a.id}>
+
+         <td>
+
+          <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
+
+           <div style={{
+            width:"38px",
+            height:"38px",
+            borderRadius:"10px",
+            background:"#0ea5e9",
+            color:"#fff",
+            display:"flex",
+            alignItems:"center",
+            justifyContent:"center",
+            fontWeight:"bold"
+           }}>
+            {a.doctor?.name?.charAt(0)}
+           </div>
+
+           Dr. {a.doctor?.name}
+
+          </div>
+
+         </td>
+
+         <td>{a.date}</td>
+
+         <td>
+
+          <StatusBadge status={a.status}/>
+
+         </td>
+
+         <td>
+
+          {a.status === "PENDING" && (
+           <>
+            <Button onClick={()=>handleUpdate(a)}>Edit</Button>
+
+            <Button
+             color="error"
+             onClick={()=>handleCancel(a.id)}
+            >
+             Cancel
+            </Button>
+           </>
+          )}
+
+         </td>
+
+        </tr>
+
+       ))}
+
+      </tbody>
+
+     </table>
+
+    </div>
+
+   </div>
+
+
+   {/* PAGINATION */}
+
+   <div style={{display:"flex",justifyContent:"center",marginTop:"20px",gap:"10px"}}>
+
+    <button
+     disabled={currentPage===1}
+     onClick={()=>setCurrentPage(currentPage-1)}
+    >
+     Previous
+    </button>
+
+    <span>
+     Page {currentPage} of {totalPages || 1}
+    </span>
+
+    <button
+     disabled={currentPage===totalPages || totalPages===0}
+     onClick={()=>setCurrentPage(currentPage+1)}
+    >
+     Next
+    </button>
+
+   </div>
+
+  </Layout>
+
+ );
+
+}
+
+
+function StatCard({title,value,color}){
+
+ return(
+
+  <div style={{
+   background:"#fff",
+   borderRadius:"14px",
+   padding:"20px",
+   boxShadow:"0 4px 10px rgba(0,0,0,0.05)",
+   position:"relative",
+   overflow:"hidden"
+  }}>
+
+   <div style={{
+    position:"absolute",
+    top:-40,
+    right:-40,
+    width:"120px",
+    height:"120px",
+    borderRadius:"50%",
+    background:color
+   }}/>
+
+   <h2>{value}</h2>
+
+   <p style={{color:"#64748b"}}>{title}</p>
+
+  </div>
+
+ )
+
+}
+
+
+function StatusBadge({status}){
+
+ const colors={
+  COMPLETED:"#dbeafe",
+  APPROVED:"#d1fae5",
+  PENDING:"#fef3c7",
+  REJECTED:"#fee2e2"
+ }
+
+ return(
+
+  <span style={{
+   background:colors[status] || "#f1f5f9",
+   padding:"6px 14px",
+   borderRadius:"20px",
+   fontSize:"13px",
+   fontWeight:"600"
+  }}>
+   {status}
+  </span>
+
+ )
+
+}
+
+export default MyAppointments;import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import API from "../../api/axios";
+import Layout from "../../components/Layout";
+import "../../styles/patient.css";
+
+import EventNoteIcon from "@mui/icons-material/EventNote";
+import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CancelIcon from "@mui/icons-material/Cancel";
+
+import EventAvailableIcon from "@mui/icons-material/EventAvailable";
+import ListAltIcon from "@mui/icons-material/ListAlt";
+import FolderSharedIcon from "@mui/icons-material/FolderShared";
+import RateReviewIcon from "@mui/icons-material/RateReview";
+import UploadFileIcon from "@mui/icons-material/UploadFile";
+import TopDoctors from "../../components/TopDoctors";
+function PatientDashboard() {
+
+  const [stats, setStats] = useState({
+    total: 0,
+    pending: 0,
+    approved: 0,
+    rejected: 0
+  });
+
+  useEffect(() => {
+
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    const decoded = JSON.parse(atob(token.split(".")[1]));
+    const patientId = decoded.id;
+
+    API.get(`/appointments/patient/${patientId}`)
+      .then(res => {
+
+        const list = res.data;
+
+        const pending = list.filter(a => a.status === "PENDING").length;
+        const approved = list.filter(a => a.status === "APPROVED").length;
+        const rejected = list.filter(a => a.status === "REJECTED").length;
+
+        setStats({
+          total: list.length,
+          pending,
+          approved,
+          rejected
+        });
+
+      })
+      .catch(err => console.log(err));
+
+  }, []);
+
+  return (
+
+    <Layout>
+
+      <h1 className="page-title">Patient Dashboard</h1>
+
+      {/* DASHBOARD CARDS */}
+
+      <div className="dashboard-grid">
+
+        <div className="dashboard-card blue">
+          <div className="card-icon">
+            <EventNoteIcon style={{ fontSize: 42 }} />
+          </div>
+          <h3>Total Appointments</h3>
+          <h1>{stats.total}</h1>
+        </div>
+
+        <div className="dashboard-card orange">
+          <div className="card-icon">
+            <HourglassEmptyIcon style={{ fontSize: 42 }} />
+          </div>
+          <h3>Pending</h3>
+          <h1>{stats.pending}</h1>
+        </div>
+
+        <div className="dashboard-card green">
+          <div className="card-icon">
+            <CheckCircleIcon style={{ fontSize: 42 }} />
+          </div>
+          <h3>Approved</h3>
+          <h1>{stats.approved}</h1>
+        </div>
+
+        <div className="dashboard-card red">
+          <div className="card-icon">
+            <CancelIcon style={{ fontSize: 42 }} />
+          </div>
+          <h3>Rejected</h3>
+          <h1>{stats.rejected}</h1>
+        </div>
+
+      </div>
+
+
+      {/* QUICK ACTIONS */}
+
+      <h2 className="section-title">Quick Actions</h2>
+
+      <div className="quick-actions">
+
+        <Link to="/patient/book" className="action-card">
+          <EventAvailableIcon className="action-icon"/>
+          <h3>Book Appointment</h3>
+          <p>Schedule a visit with your doctor</p>
+        </Link>
+
+        <Link to="/patient/appointments" className="action-card">
+          <ListAltIcon className="action-icon"/>
+          <h3>View My Appointments</h3>
+          <p>See all your scheduled visits</p>
+        </Link>
+
+        <Link to="/patient/medical-records" className="action-card">
+          <FolderSharedIcon className="action-icon"/>
+          <h3>Medical Records</h3>
+          <p>Access your health documents</p>
+        </Link>
+
+        <Link to="/patient/review" className="action-card">
+          <RateReviewIcon className="action-icon"/>
+          <h3>Add Review</h3>
+          <p>Share feedback about doctors</p>
+        </Link>
+
+        <Link to="/patient/upload-record" className="action-card">
+          <UploadFileIcon className="action-icon"/>
+          <h3>Upload Record</h3>
+          <p>Upload medical reports</p>
+        </Link>
+
+      </div>
+      <TopDoctors/>
+
+    </Layout>
+
+  );
+}
+
+export default PatientDashboard;import { useState, useEffect } from "react";
+import Layout from "../../components/Layout";
+import { uploadRecord } from "../../api/medicalApi";
+import { useNavigate } from "react-router-dom";
+//import BackButton from "../../components/BackButton";
+import { jwtDecode } from "jwt-decode";
+import { getDoctors } from "../../api/doctorApi"; // ✅ added
+import { showError, showSuccess } from "../../utils/alerts";
+
+function UploadMedicalRecord(){
+
+ const navigate = useNavigate();
+
+ const token = localStorage.getItem("token");
+
+ let patientId = null;
+
+ if(token){
+  try{
+   const decoded = jwtDecode(token);
+   patientId = decoded.id;
+  }
+  catch(err){
+   console.error("Token decode error:",err);
+  }
+ }
+
+ const [doctorId,setDoctorId] = useState("");
+ const [file,setFile] = useState(null);
+ const [doctors,setDoctors] = useState([]); // ✅ added
+
+ // ✅ load doctors
+ useEffect(()=>{
+  getDoctors()
+   .then(res=>{
+    setDoctors(res.data);
+   })
+   .catch(err=>{
+    console.error("Error loading doctors:",err);
+   });
+ },[]);
+
+ const handleSubmit = async(e)=>{
+
+  e.preventDefault();
+
+  const formData = new FormData();
+
+  formData.append("patientId",patientId);
+  formData.append("doctorId",doctorId);
+  formData.append("file",file);
+
+  try{
+
+   await uploadRecord(formData);
+
+   showSuccess("Medical record uploaded");
+
+   navigate("/patient/medical-records");
+
+  }
+  catch(err){
+
+   console.error(err);
+   showError("Upload failed");
+
+  }
+
+ };
+
+ return(
+
+  <Layout>
+
+
+
+   {/* HEADER */}
+
+   <div style={{marginBottom:"25px"}}>
+
+    <h1 style={{marginBottom:"5px"}}>Upload Record</h1>
+
+    <p style={{color:"#64748b"}}>
+     Add a new medical document to your records
+    </p>
+
+   </div>
+
+
+   {/* UPLOAD CARD */}
+
+   <form
+    onSubmit={handleSubmit}
+    style={{
+     maxWidth:"850px",
+     margin:"0 auto",
+     background:"#ffffff",
+     borderRadius:"14px",
+     boxShadow:"0 6px 18px rgba(0,0,0,0.08)",
+     overflow:"hidden"
+    }}
+   >
+
+    {/* CARD HEADER */}
+
+    <div style={{
+     background:"#e6f2f8",
+     padding:"22px",
+     borderBottom:"1px solid #e5e7eb",
+     display:"flex",
+     alignItems:"center",
+     gap:"12px"
+    }}>
+
+     <div style={{
+      width:"40px",
+      height:"40px",
+      borderRadius:"10px",
+      background:"#cfe8f3",
+      display:"flex",
+      alignItems:"center",
+      justifyContent:"center",
+      fontSize:"18px"
+     }}>
+      ⬆
+     </div>
+
+     <div>
+
+      <h2 style={{margin:0}}>Upload Medical Document</h2>
+
+      <p style={{margin:0,color:"#64748b"}}>
+       Upload your medical records securely
+      </p>
+
+     </div>
+
+    </div>
+
+
+    {/* FORM BODY */}
+
+    <div style={{
+     padding:"30px",
+     display:"flex",
+     flexDirection:"column",
+     gap:"25px"
+    }}>
+
+
+     {/* DOCTOR SELECT */}
+
+     <div style={{display:"flex",flexDirection:"column",gap:"6px"}}>
+
+      <label style={{fontWeight:"600"}}>Doctor</label>
+
+      <select
+       value={doctorId}
+       onChange={(e)=>setDoctorId(e.target.value)}
+       required
+       style={{
+        height:"45px",
+        padding:"10px",
+        borderRadius:"10px",
+        border:"1px solid #d1d5db",
+        background:"#fff"
+       }}
+      >
+
+       <option value="">Select Doctor</option>
+
+       {doctors.map(doc=>(
+        <option key={doc.id} value={doc.id}>
+         Dr. {doc.name} - {doc.specialization}
+        </option>
+       ))}
+
+      </select>
+
+     </div>
+
+
+     {/* FILE UPLOAD */}
+
+     <div style={{display:"flex",flexDirection:"column",gap:"10px"}}>
+
+      <label style={{fontWeight:"600"}}>Select File</label>
+
+      <div
+       style={{
+        border:"2px dashed #cbd5e1",
+        borderRadius:"12px",
+        padding:"40px",
+        textAlign:"center",
+        background:"#f8fafc"
+       }}
+      >
+
+       <div style={{
+        fontSize:"40px",
+        marginBottom:"10px"
+       }}>
+        ☁
+       </div>
+
+       <p style={{fontWeight:"600"}}>
+        Drag & drop your file here
+       </p>
+
+       <p style={{color:"#64748b"}}>
+        or click to browse files
+       </p>
+
+       <p style={{fontSize:"12px",color:"#94a3b8"}}>
+        Supported formats: PDF, JPG, PNG, DOC, DOCX
+       </p>
+
+       <input
+        type="file"
+        onChange={(e)=>setFile(e.target.files[0])}
+        required
+        style={{marginTop:"10px"}}
+       />
+
+      </div>
+
+     </div>
+
+
+     {/* UPLOAD BUTTON */}
+
+     <button
+      type="submit"
+      style={{
+       marginTop:"10px",
+       padding:"14px",
+       borderRadius:"12px",
+       border:"none",
+       background:"#7bb6d4",
+       color:"#fff",
+       fontSize:"16px",
+       fontWeight:"600",
+       cursor:"pointer"
+      }}
+     >
+      ⬆ Upload Record
+     </button>
+
+    </div>
+
+   </form>
+
+  </Layout>
+
+ )
+
+}
+
+export default UploadMedicalRecordimport Swal from "sweetalert2";
+
+export const showSuccess = (message) => {
+  return Swal.fire({
+    icon: "success",
+    title: "Success",
+    text: message,
+    confirmButtonColor: "#7bb6d4"
+  });
+};
+
+export const showError = (message) => {
+  return Swal.fire({
+    icon: "error",
+    title: "Error",
+    text: message,
+    confirmButtonColor: "#ef4444"
+  });
+};
+
+export const showWarning = (message) => {
+  return Swal.fire({
+    icon: "warning",
+    title: "Warning",
+    text: message,
+    confirmButtonColor: "#f59e0b"
+  });
+};
+
+export const confirmAction = async (message) => {
+  const result = await Swal.fire({
+    icon: "warning",
+    title: "Are you sure?",
+    text: message,
+    showCancelButton: true,
+    confirmButtonColor: "#ef4444",
+    cancelButtonColor: "#94a3b8",
+    confirmButtonText: "Yes",
+    cancelButtonText: "Cancel"
+  });
+
+  return result.isConfirmed;
+};export const getUser = () => {
+
+ const token = localStorage.getItem("token")
+
+ if(!token) return null
+
+ const payload = JSON.parse(atob(token.split(".")[1]))
+
+ return payload
+
+}

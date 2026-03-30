@@ -1,0 +1,41 @@
+.page-title{
+ font-size:32px;
+ margin-bottom:30px;
+ font-weight:600;
+}
+
+.dashboard-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:25px;
+}
+
+.card{
+ padding:30px;
+ border-radius:12px;
+ color:white;
+ box-shadow:0 10px 25px rgba(0,0,0,0.1);
+ transition:0.3s;
+ text-align:center;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+}
+
+.card h3{
+ font-size:18px;
+ margin-bottom:10px;
+}
+
+.card p{
+ font-size:32px;
+ font-weight:bold;
+}
+
+.blue{background:#3b82f6}
+.green{background:#10b981}
+.purple{background:#8b5cf6}
+.orange{background:#f59e0b}
+.success{background:#22c55e}
+.danger{background:#ef4444}
